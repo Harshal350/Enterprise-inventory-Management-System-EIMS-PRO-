@@ -103,13 +103,7 @@
             }
         }
     </script>
-    <style>
-        body { background-color: #f7f9fb; color: #191c1e; }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    <link href="/css/style.css" rel="stylesheet"/>
 
     <!-- External CDNs for Interactive Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -220,7 +214,7 @@
             </header>
 
             <!-- MAIN CONTENT AREA -->
-            <main id="main-content" class="flex-1 overflow-y-auto scrollbar-hide relative bg-background">
+            <main id="main-content" class="flex-1 relative bg-background overflow-hidden">
                 <!-- Dynamic View Page Injection -->
                 <div class="flex items-center justify-center h-full">
                     <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-container"></div>

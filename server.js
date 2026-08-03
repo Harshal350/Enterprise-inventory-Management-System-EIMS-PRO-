@@ -566,6 +566,27 @@ app.get('/api/suppliers', authenticateToken, (req, res) => {
   res.json(db.suppliers);
 });
 
+app.post('/api/suppliers', authenticateToken, authorizeRoles('Administrator', 'Inventory Manager', 'Procurement Officer'), (req, res) => {
+  const { company_name, contact, rating } = req.body;
+  if (!company_name || !contact) {
+    return res.status(400).json({ error: 'Company name and contact details are required' });
+  }
+
+  const db = readDB();
+  const newSupp = {
+    supplier_id: 's' + (db.suppliers.length + 1),
+    company_name,
+    contact,
+    rating: rating !== undefined ? parseFloat(rating) : 4.0
+  };
+
+  db.suppliers.push(newSupp);
+  writeDB(db);
+  logSystem(req.user.email, 'Supplier Enroll', `Enrolled new supplier: ${company_name} (${newSupp.supplier_id})`);
+
+  res.status(201).json(newSupp);
+});
+
 app.put('/api/suppliers/:id', authenticateToken, authorizeRoles('Administrator', 'Inventory Manager', 'Procurement Officer'), (req, res) => {
   const supplierId = req.params.id;
   const { company_name, contact, rating } = req.body;

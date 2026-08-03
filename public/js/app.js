@@ -15,6 +15,7 @@ const app = {
     this.setupSearch();
     this.setupNotifications();
     this.checkAuthentication();
+    this.setupSync();
   },
 
   // Setup SPA Routing Hash Change Listener
@@ -81,7 +82,7 @@ const app = {
       if (!response.ok) throw new Error('View not found');
       
       const html = await response.text();
-      mainContent.innerHTML = html;
+      mainContent.innerHTML = `<div class="page-fade-in h-full overflow-y-auto custom-scrollbar p-6">${html}</div>`;
 
       // Update Breadcrumbs
       const breadcrumb = document.getElementById('breadcrumb-active');
@@ -197,14 +198,152 @@ const app = {
     }
   },
 
+  // Real-Time database sync loop
+  setupSync() {
+    if (this.syncInterval) clearInterval(this.syncInterval);
+    this.syncInterval = setInterval(() => {
+      if (!this.authToken) return;
+      this.fetchAlerts();
+
+      if (this.activeView === 'dashboard') {
+        this.updateDashboardRealtime();
+      } else if (this.activeView === 'inventory') {
+        const searchInput = document.getElementById('inv-search-input');
+        const modal = document.getElementById('adjustment-modal');
+        if ((!searchInput || !searchInput.value) && (!modal || modal.classList.contains('hidden'))) {
+          this.renderInventory();
+        }
+      } else if (this.activeView === 'products') {
+        const searchInput = document.getElementById('prod-search-input');
+        const modal = document.getElementById('product-modal');
+        if ((!searchInput || !searchInput.value) && (!modal || modal.classList.contains('hidden'))) {
+          this.renderProducts();
+        }
+      } else if (this.activeView === 'warehouses') {
+        const tModal = document.getElementById('transfer-modal');
+        const wModal = document.getElementById('warehouse-modal');
+        if ((!tModal || tModal.classList.contains('hidden')) && (!wModal || wModal.classList.contains('hidden'))) {
+          this.renderWarehouses();
+        }
+      } else if (this.activeView === 'purchase_orders') {
+        const modal = document.getElementById('po-modal');
+        const searchInput = document.getElementById('po-search-input');
+        if ((!searchInput || !searchInput.value) && (!modal || modal.classList.contains('hidden'))) {
+          this.renderPOs();
+        }
+      } else if (this.activeView === 'sales_orders') {
+        const modal = document.getElementById('sales-order-modal');
+        const searchInput = document.getElementById('sales-search-input');
+        if ((!searchInput || !searchInput.value) && (!modal || modal.classList.contains('hidden'))) {
+          this.renderSalesOrders();
+        }
+      } else if (this.activeView === 'core_ledger') {
+        this.renderLedger();
+      }
+    }, 4000);
+  },
+
+  async updateDashboardRealtime() {
+    try {
+      const res = await fetch('/api/reports/dashboard', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+      const stats = await res.json();
+
+      const prodRes = await fetch('/api/products', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+      const products = await prodRes.json();
+
+      const poRes = await fetch('/api/purchase-orders', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+      const pos = await poRes.json();
+      const pendingPOs = pos.filter(po => po.status !== 'Received').length;
+
+      // Update KPIs
+      const elProducts = document.getElementById('dash-total-products');
+      const elValue = document.getElementById('dash-total-value');
+      const elLow = document.getElementById('dash-low-stock');
+      const elPOs = document.getElementById('dash-pending-pos');
+
+      if (elProducts) elProducts.innerText = products.length.toString();
+      if (elValue) elValue.innerText = `$${(stats.total_stock_value / 1000000).toFixed(2)}M`;
+      if (elLow) elLow.innerText = stats.low_stock_products_count.toString();
+      if (elPOs) elPOs.innerText = pendingPOs.toString();
+
+      // Update low stock table
+      const lowStockProducts = products.filter(p => p.stock <= p.reorder_level);
+      const lowStockTable = document.getElementById('dash-low-stock-table');
+      if (lowStockTable) {
+        if (lowStockProducts.length === 0) {
+          lowStockTable.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-outline bg-emerald-50/10 text-emerald-600 font-semibold">✔ All products have optimal stock levels.</td></tr>`;
+        } else {
+          lowStockTable.innerHTML = lowStockProducts.slice(0, 5).map(p => {
+            const statusClass = p.stock === 0 
+              ? 'bg-error-container/50 text-error' 
+              : 'bg-tertiary-fixed text-tertiary';
+            const statusText = p.stock === 0 ? 'Out of Stock' : 'Low Stock';
+            return `
+              <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+                <td class="py-3 px-5 cursor-pointer" onclick="window.location.hash='product_details:${p.product_id}'">
+                  <div class="font-medium text-on-surface hover:text-primary">${p.SKU}</div>
+                  <div class="text-on-surface-variant text-xs">${p.name}</div>
+                </td>
+                <td class="py-3 px-5 text-right font-mono-label text-error">${p.stock}</td>
+                <td class="py-3 px-5 text-right font-mono-label">${p.reorder_level}</td>
+                <td class="py-3 px-5 text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium ${statusClass}">${statusText}</span>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // Render recent activity logs from ledger
+      const ledgerRes = await fetch('/api/reports/ledger', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+      const ledger = await ledgerRes.json();
+      const activityTimeline = document.getElementById('dash-activity-timeline');
+      if (activityTimeline) {
+        if (ledger.audit_logs.length === 0) {
+          activityTimeline.innerHTML = `<p class="text-outline text-xs py-4 text-center">No system operations logged yet.</p>`;
+        } else {
+          activityTimeline.innerHTML = ledger.audit_logs.slice(0, 5).map(log => {
+            const time = new Date(log.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const date = new Date(log.timestamp).toLocaleDateString([], {month: 'short', day: 'numeric'});
+            let iconClass = 'border-outline-variant';
+            let bulletClass = 'bg-outline-variant';
+            if (log.action.includes('Dispatched') || log.action.includes('Out')) {
+              iconClass = 'border-orange-500';
+              bulletClass = 'bg-orange-500';
+            } else if (log.action.includes('Received') || log.action.includes('In')) {
+              iconClass = 'border-primary';
+              bulletClass = 'bg-primary';
+            }
+            return `
+              <div class="relative">
+                <div class="absolute -left-[27px] bg-surface-container-lowest w-6 h-6 rounded-full border-2 ${iconClass} flex items-center justify-center">
+                  <div class="w-2 h-2 ${bulletClass} rounded-full"></div>
+                </div>
+                <p class="font-label-md text-label-md text-on-surface">${log.action} - Quantity: ${log.quantity}</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Product: ${log.product_id} in WH: ${log.warehouse_id}</p>
+                <span class="font-mono-label text-mono-label text-outline mt-1 block">${date} at ${time}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    } catch (e) {
+      console.error("Dashboard real-time sync failed:", e);
+    }
+  },
+
   // Toggle Dark Mode Classes
   toggleDarkMode() {
     const htmlEl = document.documentElement;
+    const iconEl = document.querySelector('button[onclick="app.toggleDarkMode()"] span');
     if (htmlEl.classList.contains('dark')) {
       htmlEl.classList.remove('dark');
+      if (iconEl) iconEl.innerText = 'dark_mode';
       this.showToast('Switched to Light Theme', 'info');
     } else {
       htmlEl.classList.add('dark');
+      if (iconEl) iconEl.innerText = 'light_mode';
       this.showToast('Switched to Dark Theme', 'info');
     }
   },
@@ -497,7 +636,17 @@ const app = {
   // ==========================================
   // 3. INVENTORY OVERVIEW VIEW
   // ==========================================
-  initInventoryView() {
+  async initInventoryView() {
+    const whSelect = document.getElementById('inv-filter-warehouse');
+    if (whSelect) {
+      try {
+        const res = await fetch('/api/warehouses', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+        const warehouses = await res.json();
+        whSelect.innerHTML = `<option value="all">All Warehouses</option>` + warehouses.map(w => `<option value="${w.warehouse_id}">${w.name}</option>`).join('');
+      } catch (e) {
+        console.error("Failed to load warehouses for filter", e);
+      }
+    }
     this.renderInventory();
   },
 
@@ -629,7 +778,17 @@ const app = {
   // ==========================================
   // 4. PRODUCT CATALOG VIEW
   // ==========================================
-  initProductsView() {
+  async initProductsView() {
+    const whSelect = document.getElementById('prod-filter-warehouse');
+    if (whSelect) {
+      try {
+        const res = await fetch('/api/warehouses', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+        const warehouses = await res.json();
+        whSelect.innerHTML = `<option value="all">All Warehouses</option>` + warehouses.map(w => `<option value="${w.warehouse_id}">${w.name}</option>`).join('');
+      } catch (e) {
+        console.error("Failed to load warehouses for product filter", e);
+      }
+    }
     this.renderProducts();
   },
 
@@ -706,7 +865,7 @@ const app = {
     }
   },
 
-  openProductModal(id = null) {
+  async openProductModal(id = null) {
     const modal = document.getElementById('product-modal');
     const form = document.getElementById('product-form');
     const title = document.getElementById('product-modal-title');
@@ -721,6 +880,14 @@ const app = {
     initialStock.parentElement.classList.remove('opacity-50');
     initialWh.disabled = false;
     initialWh.parentElement.classList.remove('opacity-50');
+
+    try {
+      const whRes = await fetch('/api/warehouses', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+      const warehouses = await whRes.json();
+      initialWh.innerHTML = warehouses.map(w => `<option value="${w.warehouse_id}">${w.name}</option>`).join('');
+    } catch(e) {
+      console.error("Failed to load warehouses list dynamically for product creator", e);
+    }
 
     if (id) {
       // Edit mode
@@ -1231,7 +1398,12 @@ const app = {
   // Warehouse actions modal helpers
   async openTransferModal() {
     const select = document.getElementById('trans-product');
+    const sourceSelect = document.getElementById('trans-source');
+    const destSelect = document.getElementById('trans-dest');
+
     select.innerHTML = '<option>Loading products...</option>';
+    if (sourceSelect) sourceSelect.innerHTML = '<option>Loading warehouses...</option>';
+    if (destSelect) destSelect.innerHTML = '<option>Loading warehouses...</option>';
     
     document.getElementById('transfer-modal').classList.remove('hidden');
 
@@ -1240,8 +1412,22 @@ const app = {
       const products = await res.json();
       
       select.innerHTML = products.map(p => `<option value="${p.SKU}">${p.SKU} - ${p.name} (Stock: ${p.stock})</option>`).join('');
+
+      const whRes = await fetch('/api/warehouses', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
+      const warehouses = await whRes.json();
+      const optionsHtml = warehouses.map(w => `<option value="${w.warehouse_id}">${w.name}</option>`).join('');
+      
+      if (sourceSelect) sourceSelect.innerHTML = optionsHtml;
+      if (destSelect) {
+        destSelect.innerHTML = optionsHtml;
+        if (warehouses.length > 1) {
+          destSelect.selectedIndex = 1;
+        }
+      }
     } catch (e) {
       select.innerHTML = '<option>Failed to load SKUs</option>';
+      if (sourceSelect) sourceSelect.innerHTML = '<option>Failed to load warehouses</option>';
+      if (destSelect) destSelect.innerHTML = '<option>Failed to load warehouses</option>';
     }
   },
 
@@ -1419,7 +1605,14 @@ const app = {
     }
   },
 
-  openSupplierModal(id, name, contact, rating) {
+  openSupplierModal(id = '', name = '', contact = '', rating = '') {
+    const title = document.getElementById('supplier-modal-title');
+    if (id) {
+      if (title) title.innerText = "Update Supplier Profile";
+    } else {
+      if (title) title.innerText = "Enroll New Supplier Profile";
+    }
+    
     document.getElementById('supp-id').value = id;
     document.getElementById('supp-name').value = name;
     document.getElementById('supp-contact').value = contact;
@@ -1430,26 +1623,32 @@ const app = {
 
   closeSupplierModal() {
     document.getElementById('supplier-modal').classList.add('hidden');
+    document.getElementById('supplier-form').reset();
   },
 
   async handleSupplierSubmit(event) {
     event.preventDefault();
     const id = document.getElementById('supp-id').value;
+    const company_name = document.getElementById('supp-name').value.trim();
     const contact = document.getElementById('supp-contact').value.trim();
     const rating = parseFloat(document.getElementById('supp-rating').value);
 
+    const payload = { company_name, contact, rating };
+    const method = id ? 'PUT' : 'POST';
+    const url = id ? `/api/suppliers/${id}` : '/api/suppliers';
+
     try {
-      const res = await fetch(`/api/suppliers/${id}`, {
-        method: 'PUT',
+      const res = await fetch(url, {
+        method,
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${this.authToken}`
         },
-        body: JSON.stringify({ contact, rating })
+        body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('Failed to save supplier details');
 
-      this.showToast('Supplier rating and details saved', 'success');
+      this.showToast(id ? 'Supplier profile updated' : 'New supplier enrolled successfully', 'success');
       this.closeSupplierModal();
       this.renderSuppliers();
     } catch (e) {
