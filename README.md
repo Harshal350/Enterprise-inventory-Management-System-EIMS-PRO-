@@ -18,6 +18,10 @@
 ![License](https://img.shields.io/badge/license-MIT-38bdf8?style=flat-square)
 ![Stars](https://img.shields.io/github/stars/yourusername/eims-pro?style=flat-square&color=facc15)
 
+<br/>
+
+[![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-Click_to_Launch-38bdf8?style=for-the-badge&logoColor=white)](https://enterprise-inventory-management-system.onrender.com/#dashboard)
+
 </div>
 
 <br/>
@@ -27,6 +31,8 @@
 **EIMS Pro** is a full-stack, single-server inventory management platform built for warehouses, procurement teams, and sales floors that need real-time visibility without the overhead of a heavyweight ERP. Everything — auth, catalog, warehousing, procurement, sales, analytics, and audit logging — runs from one Node.js/Express backend backed by a lightweight JSON document store.
 
 > 💡 No external database required. No complex infra. Just clone, install, and run.
+
+> 🌐 **Live now:** [enterprise-inventory-management-system.onrender.com](https://enterprise-inventory-management-system.onrender.com/#dashboard)
 
 <br/>
 
