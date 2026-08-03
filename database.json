@@ -138,7 +138,7 @@
       "brand": "Zenith",
       "unit_price": 599.99,
       "stock": 250,
-      "reorder_level": 80,
+      "reorder_level": 10,
       "warehouse_id": "w1",
       "batch_no": "BCH-EL-102",
       "expiry_date": "2029-12-31",
@@ -441,7 +441,7 @@
       "po_id": "PO-2026-003",
       "supplier_id": "s2",
       "date": "2026-08-03",
-      "status": "Pending",
+      "status": "Approved",
       "items": [
         {
           "sku": "AP-SH12-RD",
@@ -584,6 +584,18 @@
     }
   ],
   "system_logs": [
+    {
+      "timestamp": "2026-08-03T19:20:10.508Z",
+      "user": "admin@eimspro.com",
+      "action": "Product Update",
+      "details": "Updated product EL-T500-BK. Stock change: 0"
+    },
+    {
+      "timestamp": "2026-08-03T19:19:19.534Z",
+      "user": "admin@eimspro.com",
+      "action": "Update PO",
+      "details": "Updated PO PO-2026-003 status from Pending to Approved"
+    },
     {
       "timestamp": "2026-08-03T19:05:35.367Z",
       "user": "admin@eimspro.com",

@@ -931,8 +931,8 @@ const app = {
 
       const initialWh = document.getElementById('prod-warehouse');
       initialWh.value = p.warehouse_id;
-      initialWh.disabled = true;
-      initialWh.parentElement.classList.add('opacity-50');
+      initialWh.disabled = false;
+      initialWh.parentElement.classList.remove('opacity-50');
 
       document.getElementById('prod-batch').value = p.batch_no;
       document.getElementById('prod-expiry').value = p.expiry_date;
@@ -1793,7 +1793,7 @@ const app = {
 
   async addPOItemRow() {
     const container = document.getElementById('po-items-container');
-    const rowId = 'po_row_' + uuidv4().substring(0,6);
+    const rowId = 'po_row_' + Math.random().toString(36).substring(2, 8);
     
     // Fetch products list to populate selection
     const res = await fetch('/api/products', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
@@ -1980,7 +1980,7 @@ const app = {
 
   async addSalesItemRow() {
     const container = document.getElementById('sales-items-container');
-    const rowId = 'sales_row_' + uuidv4().substring(0,6);
+    const rowId = 'sales_row_' + Math.random().toString(36).substring(2, 8);
     
     const res = await fetch('/api/products', { headers: { 'Authorization': `Bearer ${this.authToken}` } });
     const products = await res.json();
