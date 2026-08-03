@@ -132,7 +132,9 @@
 </div>
 
 Dashboard data refreshes silently in the background without disturbing active search fields or open modals.
-
+Email: admin@eimspro.com
+Password: password123
+2FA Security Code (OTP): 123456
 <br/>
 
 ## 🏗️ Architecture
