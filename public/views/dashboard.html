@@ -1,0 +1,141 @@
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Executive Overview</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Real-time insights and inventory metrics for today.</p>
+    </div>
+    <div class="flex gap-3">
+        <button onclick="app.navigate('analytics')" class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">analytics</span>
+            View Detailed Reports
+        </button>
+        <button onclick="app.exportProductsExcel()" class="px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Export Products (Excel)
+        </button>
+    </div>
+</div>
+
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-card-gap">
+    <!-- KPI 1: Total Products -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:bg-surface-container-low transition-colors flex flex-col justify-between h-32 shadow-sm">
+        <div class="flex justify-between items-start">
+            <p class="font-label-md text-label-md text-on-surface-variant">Total Products SKU</p>
+            <span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+        </div>
+        <div>
+            <h3 id="dash-total-products" class="font-display text-display text-on-surface">...</h3>
+            <p class="font-body-sm text-body-sm text-surface-tint flex items-center mt-1">
+                <span class="material-symbols-outlined text-[16px] mr-1">check_circle</span> Live SKU Count
+            </p>
+        </div>
+    </div>
+    <!-- KPI 2: Total Stock Value -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:bg-surface-container-low transition-colors flex flex-col justify-between h-32 shadow-sm">
+        <div class="flex justify-between items-start">
+            <p class="font-label-md text-label-md text-on-surface-variant">Total Stock Value</p>
+            <span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+        </div>
+        <div>
+            <h3 id="dash-total-value" class="font-display text-display text-on-surface">...</h3>
+            <p class="font-body-sm text-body-sm text-surface-tint flex items-center mt-1">
+                <span class="material-symbols-outlined text-[16px] mr-1">trending_up</span> Standard valuation
+            </p>
+        </div>
+    </div>
+    <!-- KPI 3: Low Stock Items -->
+    <div id="dash-low-stock-card" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:bg-surface-container-low transition-colors flex flex-col justify-between h-32 border-l-4 border-l-outline shadow-sm">
+        <div class="flex justify-between items-start">
+            <p class="font-label-md text-label-md text-on-surface-variant">Low Stock Items</p>
+            <span id="dash-low-stock-icon" class="material-symbols-outlined text-[20px]">warning</span>
+        </div>
+        <div>
+            <h3 id="dash-low-stock" class="font-display text-display text-on-surface">...</h3>
+            <p id="dash-low-stock-desc" class="font-body-sm text-body-sm text-on-surface-variant flex items-center mt-1">
+                Requires replenishment
+            </p>
+        </div>
+    </div>
+    <!-- KPI 4: Pending POs -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 hover:bg-surface-container-low transition-colors flex flex-col justify-between h-32 shadow-sm">
+        <div class="flex justify-between items-start">
+            <p class="font-label-md text-label-md text-on-surface-variant">Pending POs</p>
+            <span class="material-symbols-outlined text-tertiary text-[20px]">pending_actions</span>
+        </div>
+        <div>
+            <h3 id="dash-pending-pos" class="font-display text-display text-on-surface">...</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center mt-1">
+                Pending approval/delivery
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap mb-card-gap">
+    <!-- Large Chart Card -->
+    <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col h-[400px] shadow-sm">
+        <div class="p-5 border-b border-outline-variant flex justify-between items-center">
+            <div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Warehouse Allocations</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Occupancy levels vs total physical capacities</p>
+            </div>
+            <span class="material-symbols-outlined text-outline">analytics</span>
+        </div>
+        <div class="p-5 flex-1 relative flex items-center justify-center">
+            <div class="w-full h-full max-h-[280px]">
+                <canvas id="dashboardTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- AI Recommendations Sidebar -->
+    <div class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col h-[400px] overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-outline-variant bg-surface-container-low flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary filled">psychology</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface">AI Insights</h3>
+        </div>
+        <div id="dash-ai-insights-panel" class="p-5 overflow-y-auto space-y-4 flex-1">
+            <!-- Dynamically populated AI insights -->
+            <div class="animate-pulse space-y-3">
+                <div class="h-4 bg-surface-container rounded w-3/4"></div>
+                <div class="h-10 bg-surface-container rounded"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lower Section Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-card-gap">
+    <!-- Data Table Snippet -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col shadow-sm">
+        <div class="p-5 border-b border-outline-variant flex justify-between items-center">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Critical Low Stock</h3>
+            <button onclick="app.navigate('inventory')" class="font-label-md text-label-md text-primary hover:underline">View All</button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-low/50">
+                        <th class="py-3 px-5 font-label-md text-label-md text-on-surface-variant font-medium">SKU / Product</th>
+                        <th class="py-3 px-5 font-label-md text-label-md text-on-surface-variant font-medium text-right">Current Stock</th>
+                        <th class="py-3 px-5 font-label-md text-label-md text-on-surface-variant font-medium text-right">Reorder Pt</th>
+                        <th class="py-3 px-5 font-label-md text-label-md text-on-surface-variant font-medium text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="dash-low-stock-table" class="font-body-sm text-body-sm">
+                    <tr>
+                        <td colspan="4" class="py-6 text-center text-outline">Loading low stock products...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Recent Activities Timeline -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col p-5 shadow-sm">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-6">Recent Activity</h3>
+        <div id="dash-activity-timeline" class="relative pl-4 space-y-6 before:absolute before:inset-y-0 before:left-[11px] before:w-px before:bg-outline-variant overflow-y-auto max-h-[300px]">
+            <!-- Dynamic activities from inventory logs -->
+            <p class="text-outline text-xs">Loading logs...</p>
+        </div>
+    </div>
+</div>

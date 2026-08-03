@@ -1,0 +1,65 @@
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+    <div>
+        <h2 class="font-display text-display text-on-background">System Audit Ledger</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time immutable ledger of system state modifications, access records, and stock adjustments.</p>
+    </div>
+    <div class="flex gap-2">
+        <button onclick="app.renderLedger()" class="h-9 px-4 bg-white border border-outline-variant text-on-background rounded font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">sync</span>
+            Sync Ledger
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold rounded-lg font-mono-label">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> VERIFIED SECURE
+        </span>
+    </div>
+</div>
+
+<!-- Ledger Tabs & Main View -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+    <!-- Tab Controls -->
+    <div class="border-b border-outline-variant px-5 pt-2 bg-surface-bright flex gap-6">
+        <button id="tab-ledger-inventory" onclick="app.switchLedgerTab('inventory')" class="py-3 font-label-md text-label-md text-primary border-b-2 border-primary -mb-px">Inventory Audit Logs</button>
+        <button id="tab-ledger-system" onclick="app.switchLedgerTab('system')" class="py-3 font-label-md text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px">System Event Logs</button>
+    </div>
+
+    <!-- Inventory Logs Tab Content -->
+    <div id="ledger-inventory-panel" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-bright border-b border-outline-variant font-label-md text-label-md text-secondary">
+                    <th class="py-3 px-5 font-medium">Log Hash / ID</th>
+                    <th class="py-3 px-5 font-medium">Timestamp</th>
+                    <th class="py-3 px-5 font-medium">Product ID</th>
+                    <th class="py-3 px-5 font-medium">Warehouse</th>
+                    <th class="py-3 px-5 font-medium">Transaction Action</th>
+                    <th class="py-3 px-5 font-medium text-right">Quantity Change</th>
+                </tr>
+            </thead>
+            <tbody id="ledger-inventory-table-body" class="font-body-sm text-body-sm">
+                <!-- Injected dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- System Event Logs Tab Content -->
+    <div id="ledger-system-panel" class="hidden overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-bright border-b border-outline-variant font-label-md text-label-md text-secondary">
+                    <th class="py-3 px-5 font-medium">Timestamp</th>
+                    <th class="py-3 px-5 font-medium">Actor Profile</th>
+                    <th class="py-3 px-5 font-medium">Action Event</th>
+                    <th class="py-3 px-5 font-medium">Operation Details</th>
+                </tr>
+            </thead>
+            <tbody id="ledger-system-table-body" class="font-body-sm text-body-sm">
+                <!-- Injected dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="p-3 border-t border-outline-variant bg-surface-bright flex justify-between items-center rounded-b-xl">
+        <span id="ledger-pagination-text" class="font-body-sm text-body-sm text-on-surface-variant">Showing 0 entries</span>
+    </div>
+</div>

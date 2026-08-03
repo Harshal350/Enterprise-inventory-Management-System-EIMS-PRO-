@@ -1,0 +1,109 @@
+<div class="w-full max-w-md p-container-padding flex flex-col gap-card-gap mx-auto mt-20">
+    <!-- Logo & Branding -->
+    <div class="text-center mb-8">
+        <h1 class="font-display text-display text-primary-container font-bold tracking-tight">EIMS Pro</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Enterprise Tier Authentication</p>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div id="login-panel" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-container-padding shadow-sm">
+        <form id="login-form" class="flex flex-col gap-unit" onsubmit="app.handleLogin(event)">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Sign in to your account</h2>
+            
+            <div id="login-error" class="hidden text-error bg-error-container/20 border border-error/20 p-3 rounded-lg font-body-sm text-body-sm mb-3"></div>
+
+            <!-- Email Field -->
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="email">Email address</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">mail</span>
+                    <input autocomplete="email" class="block w-full h-[36px] pl-10 pr-3 rounded border border-outline-variant text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent placeholder-outline-variant transition-shadow" id="email" name="email" required type="email" placeholder="admin@eimspro.com"/>
+                </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mt-4">
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="password">Password</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">lock</span>
+                    <input autocomplete="current-password" class="block w-full h-[36px] pl-10 pr-3 rounded border border-outline-variant text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent placeholder-outline-variant transition-shadow" id="password" name="password" required type="password" placeholder="••••••••"/>
+                </div>
+            </div>
+
+            <!-- Options Row -->
+            <div class="flex items-center justify-between mt-4 mb-6">
+                <div class="flex items-center">
+                    <input class="h-4 w-4 rounded border-outline-variant text-primary-container focus:ring-primary-container" id="remember-me" name="remember-me" type="checkbox"/>
+                    <label class="ml-2 block font-body-sm text-body-sm text-on-surface-variant" for="remember-me">
+                        Remember me
+                    </label>
+                </div>
+                <div class="text-sm">
+                    <button type="button" onclick="app.showLoginCard('forgot')" class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors">
+                        Forgot password?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md font-medium text-on-primary bg-primary-container hover:bg-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container transition-colors h-[40px] items-center" type="submit">
+                Sign in
+            </button>
+        </form>
+    </div>
+
+    <!-- MOCK 2FA OTP PANEL -->
+    <div id="otp-panel" class="hidden bg-surface-container-lowest border border-outline-variant rounded-lg p-container-padding shadow-sm">
+        <form id="otp-form" class="flex flex-col gap-unit" onsubmit="app.handleOTP(event)">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Two-Factor Authentication</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">We've simulated sending a security code to your email. Enter <strong>123456</strong> to proceed.</p>
+
+            <div id="otp-error" class="hidden text-error bg-error-container/20 border border-error/20 p-3 rounded-lg font-body-sm text-body-sm mb-3"></div>
+
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="otp">Security Code</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">shield</span>
+                    <input class="block w-full h-[36px] pl-10 pr-3 rounded border border-outline-variant text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent placeholder-outline-variant transition-shadow" id="otp" name="otp" required type="text" placeholder="123456" maxlength="6"/>
+                </div>
+            </div>
+
+            <button class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md font-medium text-on-primary bg-primary-container hover:bg-primary transition-colors h-[40px] items-center mt-6" type="submit">
+                Verify Code
+            </button>
+            <button type="button" onclick="app.showLoginCard('login')" class="w-full text-center font-label-md text-label-md text-outline hover:text-on-surface mt-2">
+                Back to Sign In
+            </button>
+        </form>
+    </div>
+
+    <!-- FORGOT PASSWORD PANEL -->
+    <div id="forgot-panel" class="hidden bg-surface-container-lowest border border-outline-variant rounded-lg p-container-padding shadow-sm">
+        <form id="forgot-form" class="flex flex-col gap-unit" onsubmit="app.handleForgot(event)">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Reset Password</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Enter your email and we'll simulate sending you a password reset link.</p>
+
+            <div id="forgot-success" class="hidden text-success bg-green-100 border border-green-200 p-3 rounded-lg font-body-sm text-body-sm mb-3"></div>
+
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="forgot-email">Email Address</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">mail</span>
+                    <input class="block w-full h-[36px] pl-10 pr-3 rounded border border-outline-variant text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent placeholder-outline-variant transition-shadow" id="forgot-email" name="forgot-email" required type="email" placeholder="admin@eimspro.com"/>
+                </div>
+            </div>
+
+            <button class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md font-medium text-on-primary bg-primary-container hover:bg-primary transition-colors h-[40px] items-center mt-6" type="submit">
+                Send Reset Link
+            </button>
+            <button type="button" onclick="app.showLoginCard('login')" class="w-full text-center font-label-md text-label-md text-outline hover:text-on-surface mt-2">
+                Back to Sign In
+            </button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <p class="mt-4 text-center font-body-sm text-body-sm text-on-surface-variant">
+        Need help? <a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">Contact Support</a>
+    </p>
+</div>

@@ -1,0 +1,188 @@
+<!-- Breadcrumbs & Header -->
+<div class="mb-8">
+    <div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant mb-4">
+        <button onclick="app.navigate('products')" class="hover:text-primary transition-colors">Products</button>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+        <span id="det-breadcrumb-name" class="text-on-surface">Product details</span>
+    </div>
+    <div class="flex items-start justify-between">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <h2 id="det-title-name" class="font-display text-display text-on-surface">Product Details</h2>
+                <span id="det-status-badge" class="px-2 py-0.5 bg-green-100 text-green-800 rounded font-label-md text-label-md uppercase tracking-wider">Active</span>
+            </div>
+            <p id="det-sku" class="font-mono-label text-mono-label text-outline">SKU: ...</p>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="app.navigate('products')" class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Back to List
+            </button>
+            <button id="det-edit-btn" onclick="app.editProductFromDetails()" class="px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary transition-colors flex items-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+                Edit Product
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-card-gap mb-card-gap">
+    <!-- Left Column (Product Info & Images) -->
+    <div class="xl:col-span-4 space-y-card-gap">
+        <!-- Static Placeholder product visual representing B2B premium styling -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden p-4 shadow-sm flex flex-col items-center">
+            <div class="aspect-square w-full max-w-[200px] rounded-lg bg-surface-container-low mb-4 flex items-center justify-center overflow-hidden border border-outline-variant">
+                <span class="material-symbols-outlined text-[72px] text-outline-variant">inventory_2</span>
+            </div>
+            
+            <!-- Dynamic Barcode & QR Code Section -->
+            <div class="w-full border-t border-outline-variant pt-4 mt-2">
+                <h4 class="font-label-md text-label-md text-on-surface-variant mb-2 text-center uppercase tracking-wider">Identifiers</h4>
+                <div class="flex flex-col gap-3 items-center bg-surface-container-low p-3 border border-outline-variant rounded-lg">
+                    <svg id="det-barcode-svg" class="max-w-[180px] w-full h-[60px]"></svg>
+                    <div class="h-[1px] w-full bg-outline-variant"></div>
+                    <div id="det-qrcode-div" class="p-1.5 bg-white border border-outline-variant rounded"></div>
+                    <span class="font-mono-label text-[10px] text-outline">Scan QR to inspect SKU</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-4 pb-3 border-b border-outline-variant">Core Information</h3>
+            <dl class="space-y-4 font-body-sm text-body-sm">
+                <div class="flex justify-between">
+                    <dt class="text-on-surface-variant">Category</dt>
+                    <dd id="det-info-category" class="text-on-surface font-medium">...</dd>
+                </div>
+                <div class="flex justify-between">
+                    <dt class="text-on-surface-variant">Brand</dt>
+                    <dd id="det-info-brand" class="text-on-surface font-medium">...</dd>
+                </div>
+                <div class="flex justify-between">
+                    <dt class="text-on-surface-variant">Barcode Number</dt>
+                    <dd id="det-info-barcode" class="font-mono-label text-mono-label text-on-surface">...</dd>
+                </div>
+                <div class="flex justify-between">
+                    <dt class="text-on-surface-variant font-semibold">Active Batch</dt>
+                    <dd id="det-info-batch" class="font-mono-label text-mono-label text-on-surface font-semibold text-primary">...</dd>
+                </div>
+                <div class="flex justify-between">
+                    <dt class="text-on-surface-variant">Expiry Date</dt>
+                    <dd id="det-info-expiry" class="font-mono-label text-mono-label text-on-surface">...</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Right Column (Stock, Pricing, & AI Recommendation) -->
+    <div class="xl:col-span-8 space-y-card-gap">
+        <!-- AI Insight Banner -->
+        <div id="det-ai-banner" class="bg-secondary-container/50 border border-secondary-fixed-dim rounded-xl p-4 flex gap-4 items-start shadow-sm">
+            <div class="bg-primary text-on-primary p-2 rounded-lg shrink-0">
+                <span class="material-symbols-outlined">psychology</span>
+            </div>
+            <div>
+                <h4 class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wide mb-1">AI Recommendation</h4>
+                <p id="det-ai-recommendation" class="font-body-sm text-body-sm text-on-surface-variant mb-2">Analyzing demand patterns and lead times...</p>
+                <div id="det-ai-actions" class="flex gap-4">
+                    <!-- PO draft recommendation action -->
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+            <!-- Pricing Card -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-4 pb-3 border-b border-outline-variant">Pricing Details</h3>
+                <div class="space-y-6">
+                    <div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Selling Price</p>
+                        <p id="det-price-selling" class="font-headline-lg text-headline-lg text-on-surface">...</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Estimated Markup</p>
+                            <p class="font-body-lg text-body-lg text-on-surface">30.0% (Standard)</p>
+                        </div>
+                        <div>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Tax Classification</p>
+                            <p class="font-body-lg text-body-lg text-outline">VAT Exempt</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Stock Summary -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-4 pb-3 border-b border-outline-variant">Stock Summary</h3>
+                <div class="space-y-6">
+                    <div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Total Available Inventory</p>
+                        <div class="flex items-baseline gap-2">
+                            <p id="det-stock-total" class="font-headline-lg text-headline-lg text-on-surface">...</p>
+                            <span class="font-body-sm text-body-sm text-outline">Units</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-surface-container-high rounded-full h-2 mb-1">
+                        <div id="det-stock-bar" class="bg-primary h-2 rounded-full" style="width: 50%"></div>
+                    </div>
+                    <div class="flex justify-between font-label-md text-label-md text-outline">
+                        <span id="det-stock-reorder">Reorder Pt: ...</span>
+                        <span>Warehouse Target: 500</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warehouse Distribution -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="p-5 pb-0">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Location Storage</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-y border-outline-variant bg-surface-container-low font-label-md text-label-md text-on-surface-variant uppercase tracking-wide">
+                            <th class="py-3 px-5 font-medium">Warehouse</th>
+                            <th class="py-3 px-5 font-medium">Address</th>
+                            <th class="py-3 px-5 font-medium text-right">Available Stock</th>
+                            <th class="py-3 px-5"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="det-warehouse-table" class="font-body-sm text-body-sm">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs Section (Movement History) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-8 shadow-sm">
+    <div class="border-b border-outline-variant px-5 py-3 bg-surface-container-low flex items-center justify-between">
+        <h3 class="font-headline-md text-headline-md text-on-surface">Movement Audit History</h3>
+        <span class="text-xs text-outline font-mono-label">Real-time Transaction Logs</span>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-outline-variant font-label-md text-label-md text-on-surface-variant uppercase tracking-wide bg-surface-bright">
+                    <th class="py-3 px-5 font-medium">Log ID</th>
+                    <th class="py-3 px-5 font-medium">Timestamp</th>
+                    <th class="py-3 px-5 font-medium">Action Description</th>
+                    <th class="py-3 px-5 font-medium">Warehouse</th>
+                    <th class="py-3 px-5 font-medium text-right">Quantity Change</th>
+                </tr>
+            </thead>
+            <tbody id="det-history-table" class="font-body-sm text-body-sm">
+                <!-- Populated dynamically -->
+                <tr>
+                    <td colspan="5" class="py-6 text-center text-outline">No transactions logged for this SKU yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="h-12 w-full"></div>

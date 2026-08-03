@@ -1,0 +1,172 @@
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+        <h2 class="font-headline-lg text-headline-lg text-on-background">Warehouses & Logistics</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Monitor capacity utilization, zone allocations, and transfer stock across your network.</p>
+    </div>
+    <div class="flex gap-3">
+        <button onclick="app.openTransferModal()" class="bg-primary-container text-on-primary font-label-md text-label-md h-9 px-4 rounded-lg flex items-center gap-2 hover:bg-primary transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">sync_alt</span>
+            New Stock Transfer
+        </button>
+        <button onclick="app.openWarehouseModal()" class="bg-surface border border-outline-variant text-on-surface font-label-md text-label-md h-9 px-4 rounded-lg flex items-center gap-2 hover:bg-surface-container-high transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add_business</span>
+            Add Warehouse
+        </button>
+    </div>
+</div>
+
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap">
+    <!-- Main Warehouse Cards (Takes up 2 columns on lg screens) -->
+    <div class="lg:col-span-2 space-y-card-gap">
+        <div id="warehouse-cards-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Populated dynamically -->
+            <div class="bg-white rounded-xl border border-outline-variant p-5 text-center text-outline">
+                Loading warehouses list...
+            </div>
+        </div>
+
+        <!-- Transfer Ledger -->
+        <div class="bg-white rounded-xl border border-outline-variant/60 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-outline-variant/30 bg-surface-container-lowest flex justify-between items-center">
+                <h3 class="font-headline-md text-[16px] font-semibold text-on-background">Recent Stock Transfers</h3>
+                <span class="text-xs text-outline font-mono-label">Audit Logs</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-outline-variant bg-surface-bright font-label-md text-[11px] text-outline uppercase tracking-wider">
+                            <th class="px-5 py-3 font-medium">Log ID</th>
+                            <th class="px-5 py-3 font-medium">Product / SKU</th>
+                            <th class="px-5 py-3 font-medium">Action</th>
+                            <th class="px-5 py-3 font-medium">Location</th>
+                            <th class="px-5 py-3 font-medium text-right">Quantity</th>
+                            <th class="px-5 py-3 font-medium">Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="warehouse-transfer-table" class="font-body-sm text-body-sm text-on-surface-variant">
+                        <!-- Populated dynamically -->
+                        <tr>
+                            <td colspan="6" class="py-6 text-center text-outline">No recent transfers found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side Widgets (1 column on lg) -->
+    <div class="space-y-card-gap">
+        <!-- Rack Visualization / Zone Heatmap -->
+        <div class="bg-white rounded-xl border border-outline-variant/60 shadow-sm overflow-hidden flex flex-col h-64">
+            <div class="px-5 py-4 border-b border-outline-variant/30 bg-surface-container-lowest">
+                <h3 class="font-headline-md text-[16px] font-semibold text-on-background">Zone Map: Storage Density</h3>
+            </div>
+            <div class="flex-1 p-4 bg-surface-container-low relative">
+                <div class="absolute inset-4 rounded-lg border border-outline-variant/30 overflow-hidden bg-white grid grid-cols-4 grid-rows-3 gap-1 p-1">
+                    <!-- Simulated racks color coded for storage density -->
+                    <div class="bg-red-500/20 border border-red-500/40 rounded-sm cursor-help hover:bg-red-500/30 transition-colors" title="Zone A: 92% occupancy (Critical)"></div>
+                    <div class="bg-orange-500/20 border border-orange-500/40 rounded-sm cursor-help hover:bg-orange-500/30 transition-colors" title="Zone B: 74% occupancy (High)"></div>
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-sm cursor-help hover:bg-green-500/20 transition-colors" title="Zone C: 35% occupancy (Optimal)"></div>
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-sm cursor-help hover:bg-green-500/20 transition-colors" title="Zone D: 28% occupancy (Optimal)"></div>
+                    <div class="bg-orange-500/20 border border-orange-500/40 rounded-sm cursor-help hover:bg-orange-500/30 transition-colors" title="Zone E: 68% occupancy (High)"></div>
+                    <div class="bg-green-500/20 border border-green-500/30 rounded-sm cursor-help hover:bg-green-500/30 transition-colors" title="Zone F: 52% occupancy (Optimal)"></div>
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-sm cursor-help" title="Zone G: 12% occupancy"></div>
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-sm cursor-help" title="Zone H: 10% occupancy"></div>
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-sm cursor-help" title="Zone I: 8% occupancy"></div>
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-sm cursor-help" title="Zone J: 5% occupancy"></div>
+                    <div class="bg-slate-200 border border-slate-300 rounded-sm cursor-not-allowed" title="Zone K: Out of Service"></div>
+                    <div class="bg-slate-200 border border-slate-300 rounded-sm cursor-not-allowed" title="Zone L: Quarantined Goods"></div>
+                </div>
+                <div class="absolute bottom-6 right-6 flex gap-2 text-[10px] font-mono-label bg-white/90 px-2 py-1 rounded shadow-sm border border-outline-variant/30 backdrop-blur-sm">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-400"></span>High Density</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-300"></span>Optimal</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Distribution Chart -->
+        <div class="bg-white rounded-xl border border-outline-variant/60 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-outline-variant/30 bg-surface-container-lowest">
+                <h3 class="font-headline-md text-[16px] font-semibold text-on-background">Category Distribution</h3>
+            </div>
+            <div class="p-5 space-y-4" id="warehouse-category-distribution">
+                <!-- Calculated in JS -->
+                <div class="h-20 flex items-center justify-center text-outline">Loading categories...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NEW TRANSFER MODAL -->
+<div id="transfer-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl w-full max-w-md overflow-hidden animate-scaleUp">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Initiate Warehouse Transfer</h3>
+            <button onclick="app.closeTransferModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <form id="transfer-form" onsubmit="app.handleTransferSubmit(event)" class="p-6 space-y-4">
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="trans-product">Select Product SKU *</label>
+                <select id="trans-product" required class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-sm text-body-sm bg-transparent">
+                    <!-- Loaded dynamically -->
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="trans-source">Source Warehouse *</label>
+                    <select id="trans-source" required class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-sm text-body-sm bg-transparent">
+                        <option value="w1">Warehouse WH-001</option>
+                        <option value="w2">West Coast WH-002</option>
+                        <option value="w3">East Coast WH-003</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="trans-dest">Destination Warehouse *</label>
+                    <select id="trans-dest" required class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-sm text-body-sm bg-transparent">
+                        <option value="w2">West Coast WH-002</option>
+                        <option value="w1">Warehouse WH-001</option>
+                        <option value="w3">East Coast WH-003</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="trans-qty">Transfer Quantity *</label>
+                <input id="trans-qty" required type="number" min="1" placeholder="e.g. 50" class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-mono-label text-mono-label"/>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+                <button type="button" onclick="app.closeTransferModal()" class="px-4 py-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md text-label-md rounded transition-colors">Cancel</button>
+                <button type="submit" class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded transition-colors shadow-sm">Execute Transfer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NEW WAREHOUSE MODAL -->
+<div id="warehouse-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl w-full max-w-md overflow-hidden animate-scaleUp">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Add Warehouse Unit</h3>
+            <button onclick="app.closeWarehouseModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <form id="warehouse-form" onsubmit="app.handleWarehouseSubmit(event)" class="p-6 space-y-4">
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="wh-name">Warehouse Name *</label>
+                <input id="wh-name" required type="text" placeholder="e.g. Southern Hub WH-004" class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md"/>
+            </div>
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="wh-address">Physical Address *</label>
+                <input id="wh-address" required type="text" placeholder="e.g. 404 Logistics Pkwy, Dallas, TX" class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-sm text-body-sm"/>
+            </div>
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="wh-capacity">Max Units Capacity *</label>
+                <input id="wh-capacity" required type="number" min="100" placeholder="e.g. 25000" class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-mono-label text-mono-label"/>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+                <button type="button" onclick="app.closeWarehouseModal()" class="px-4 py-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md text-label-md rounded transition-colors">Cancel</button>
+                <button type="submit" class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded transition-colors shadow-sm">Save Warehouse</button>
+            </div>
+        </form>
+    </div>
+</div>

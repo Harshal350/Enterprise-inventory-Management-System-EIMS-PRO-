@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EIMS Pro - Enterprise Inventory Management</title>
+    <!-- Tailwind CSS with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Design Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Custom Configuration matching the EIMS Pro design system -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline": "#737686",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dbe1ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#0053db",
+                        "on-surface-variant": "#434655",
+                        "on-primary-container": "#eeefff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "secondary": "#505f76",
+                        "surface-container": "#eceef0",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "tertiary": "#943700",
+                        "inverse-primary": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2563eb",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-container": "#54647a",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#004ac6",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-dim": "#d8dadc",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#bc4800"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "sidebar-width": "260px",
+                        "card-gap": "20px"
+                    },
+                    fontFamily: {
+                        "mono-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "mono-label": ["12px", { "lineHeight": "16px", "fontWeight": "450" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f7f9fb; color: #191c1e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+
+    <!-- External CDNs for Interactive Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="flex min-h-screen bg-background font-body-md text-on-surface antialiased overflow-hidden">
+    
+    <!-- Top-level Toast Notification Container -->
+    <div id="toast-container" class="fixed top-6 right-6 z-[9999] flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+    <!-- App Wrapper (hides/shows sidebar/header based on auth state) -->
+    <div id="app-wrapper" class="flex flex-1 w-full min-h-screen relative overflow-hidden">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside id="sidebar-nav" class="hidden md:flex w-sidebar-width h-screen bg-surface flex flex-col py-unit px-4 border-r border-outline-variant z-50 shrink-0">
+            <div class="flex items-center gap-3 px-3 py-4 mb-2">
+                <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-on-primary-container filled">inventory_2</span>
+                </div>
+                <div>
+                    <h1 class="font-headline-md text-headline-md font-bold text-primary">EIMS Pro</h1>
+                    <p class="font-label-md text-label-md text-on-surface-variant">Enterprise Tier</p>
+                </div>
+            </div>
+
+            <!-- Contextual Navigation Buttons based on Role -->
+            <nav id="nav-links" class="flex-1 overflow-y-auto scrollbar-hide space-y-1 pb-6 pr-1">
+                <!-- Links populated dynamically by JS depending on auth roles -->
+            </nav>
+
+            <div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-2">
+                <div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant">
+                    <span class="material-symbols-outlined">account_circle</span>
+                    <div class="overflow-hidden">
+                        <p id="sidebar-user-name" class="font-body-sm font-semibold truncate">Jane Admin</p>
+                        <p id="sidebar-user-role" class="text-[10px] text-outline truncate">Administrator</p>
+                    </div>
+                </div>
+                <button onclick="app.logout()" class="w-full bg-surface-container-high hover:bg-error-container hover:text-error text-on-surface-variant py-2 px-4 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">logout</span>
+                    Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW WRAPPER -->
+        <div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+            
+            <!-- HEADER (TopNavBar) -->
+            <header id="main-header" class="h-16 w-full bg-surface flex justify-between items-center px-container-padding border-b border-outline-variant shrink-0">
+                <!-- Mobile Navigation Menu & Breadcrumbs -->
+                <div class="flex items-center gap-4">
+                    <button id="mobile-menu-btn" class="md:hidden p-2 -ml-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <div class="hidden sm:flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+                        <a class="hover:text-primary transition-colors cursor-pointer" onclick="app.navigate('dashboard')">Home</a>
+                        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                        <span id="breadcrumb-active" class="text-on-surface font-medium">Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- Global Live Search -->
+                <div class="flex-1 max-w-md mx-4 hidden md:block">
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+                        <input id="global-search-input" class="w-full h-9 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all" placeholder="Search product SKUs, batches, warehouses..."/>
+                    </div>
+                </div>
+
+                <!-- Actions & User Profile -->
+                <div class="flex items-center gap-2">
+                    <!-- Notifications Button -->
+                    <div class="relative">
+                        <button id="notifications-btn" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors relative cursor-pointer">
+                            <span class="material-symbols-outlined text-[20px]">notifications</span>
+                            <span id="notification-badge" class="hidden absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface"></span>
+                        </button>
+                        
+                        <!-- Notifications Popup Panel -->
+                        <div id="notifications-panel" class="hidden absolute right-0 mt-2 w-80 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl z-[100] max-h-96 overflow-y-auto">
+                            <div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+                                <h3 class="font-headline-md text-sm font-semibold">Notifications</h3>
+                                <button onclick="app.clearAlerts()" class="text-xs text-primary hover:underline">Dismiss All</button>
+                            </div>
+                            <div id="notifications-list" class="divide-y divide-outline-variant">
+                                <!-- Dynamic notifications -->
+                                <p class="text-xs text-outline text-center py-4">No active alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme toggle -->
+                    <button onclick="app.toggleDarkMode()" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+                    </button>
+
+                    <div class="h-6 w-[1px] bg-outline-variant mx-1"></div>
+
+                    <!-- Logged User Quick Details -->
+                    <div class="flex items-center gap-2 px-2">
+                        <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-sm select-none" id="avatar-circle">
+                            A
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT AREA -->
+            <main id="main-content" class="flex-1 overflow-y-auto scrollbar-hide relative bg-background">
+                <!-- Dynamic View Page Injection -->
+                <div class="flex items-center justify-center h-full">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-container"></div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- MAIN CLIENT APPLICATION CODE -->
+    <script src="/js/app.js"></script>
+    <script src="/js/charts.js"></script>
+</body>
+</html>

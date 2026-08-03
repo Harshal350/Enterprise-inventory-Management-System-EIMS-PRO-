@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - EIMS Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffdbcd",
+                      "outline": "#737686",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed": "#dbe1ff",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1e",
+                      "surface-tint": "#0053db",
+                      "on-surface-variant": "#434655",
+                      "on-primary-container": "#eeefff",
+                      "on-primary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "background": "#f7f9fb",
+                      "secondary": "#505f76",
+                      "surface-container": "#eceef0",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "tertiary": "#943700",
+                      "inverse-primary": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "primary-container": "#2563eb",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-secondary-container": "#54647a",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "secondary-fixed": "#d3e4fe",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary-container": "#d0e1fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-tertiary-container": "#ffede6",
+                      "on-tertiary-fixed": "#360f00",
+                      "surface-bright": "#f7f9fb",
+                      "primary": "#004ac6",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "surface-dim": "#d8dadc",
+                      "inverse-surface": "#2d3133",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-surface": "#191c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#bc4800"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "container-padding": "24px",
+                      "unit": "8px",
+                      "sidebar-width": "260px",
+                      "card-gap": "20px"
+              },
+              "fontFamily": {
+                      "mono-label": [
+                              "jetbrainsMono"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "mono-label": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "450"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface h-screen flex items-center justify-center">
+<!-- Main Container -->
+<main class="w-full max-w-md p-container-padding flex flex-col gap-card-gap">
+<!-- Logo & Branding -->
+<div class="text-center mb-8">
+<h1 class="font-display text-display text-primary-container font-bold tracking-tight">EIMS Pro</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Enterprise Tier Authentication</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-container-padding shadow-sm">
+<form action="#" class="flex flex-col gap-unit" method="POST">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Sign in to your account</h2>
+<!-- Email Field -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="email">Email address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" style="font-variation-settings: 'FILL' 0;">mail</span>
+<input autocomplete="email" class="block w-full h-[36px] pl-10 pr-3 rounded-DEFAULT border-outline-variant text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent placeholder-outline-variant transition-shadow" id="email" name="email" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="mt-4">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" style="font-variation-settings: 'FILL' 0;">lock</span>
+<input autocomplete="current-password" class="block w-full h-[36px] pl-10 pr-3 rounded-DEFAULT border-outline-variant text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent placeholder-outline-variant transition-shadow" id="password" name="password" required="" type="password"/>
+</div>
+</div>
+<!-- Options Row -->
+<div class="flex items-center justify-between mt-4 mb-6">
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-outline-variant text-primary-container focus:ring-primary-container" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block font-body-sm text-body-sm text-on-surface-variant" for="remember-me">
+                            Remember me
+                        </label>
+</div>
+<div class="text-sm">
+<a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">
+                            Forgot password?
+                        </a>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md font-medium text-on-primary bg-primary-container hover:bg-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container transition-colors h-[40px] items-center" type="submit">
+                    Sign in
+                </button>
+</form>
+</div>
+<!-- Footer / Support Link -->
+<p class="mt-4 text-center font-body-sm text-body-sm text-on-surface-variant">
+            Need help? <a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">Contact Support</a>
+</p>
+</main>
+</body></html>

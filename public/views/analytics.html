@@ -1,0 +1,130 @@
+<!-- Page Header & Global Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 border-b border-outline-variant">
+    <div>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface">AI Insights & Analytics</h1>
+        <p class="font-body-sm text-body-sm text-outline mt-1">Machine Learning demand forecasting, stock requirements, and seasonal trends.</p>
+    </div>
+    <div class="flex items-center gap-3">
+        <button onclick="app.triggerAnomalyDetection()" class="h-[36px] px-4 bg-primary-container text-on-primary font-label-md text-label-md rounded hover:bg-primary transition-colors flex items-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">bolt</span>
+            Run Anomaly Detection
+        </button>
+    </div>
+</div>
+
+<!-- KPI Cards (Bento Style Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap mb-6">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-outline transition-colors group relative overflow-hidden">
+        <div class="flex items-center justify-between mb-4">
+            <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Inventory Turnover</span>
+        </div>
+        <div class="font-display text-display text-on-surface mb-1">4.5x</div>
+        <div class="font-body-sm text-body-sm text-outline">Target ratio: 4.0x</div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-outline transition-colors group relative overflow-hidden">
+        <div class="flex items-center justify-between mb-4">
+            <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Stock-to-Sales</span>
+        </div>
+        <div class="font-display text-display text-on-surface mb-1">1.5</div>
+        <div class="font-body-sm text-body-sm text-outline">Optimized ratio</div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-outline transition-colors group relative overflow-hidden">
+        <div class="flex items-center justify-between mb-4">
+            <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Avg Lead Time</span>
+        </div>
+        <div class="font-display text-display text-on-surface mb-1">12<span class="text-headline-md font-normal text-outline ml-1">days</span></div>
+        <div class="font-body-sm text-body-sm text-outline">Zenith: 5 days, Global: 14 days</div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm hover:border-outline transition-colors group relative overflow-hidden">
+        <div class="flex items-center justify-between mb-4">
+            <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Forecast Accuracy</span>
+        </div>
+        <div class="font-display text-display text-on-surface mb-1">94.2%</div>
+        <div class="font-body-sm text-body-sm text-outline">Holt-Winters Seasonal Fit</div>
+    </div>
+</div>
+
+<!-- Main Charts Area (Asymmetric Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap mb-card-gap">
+    <!-- Profit Analysis (Spans 2 columns) -->
+    <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex flex-col h-[380px]">
+        <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline-md text-headline-md text-on-surface">Revenue vs Cost Analysis</h2>
+            <span class="text-xs text-outline font-mono-label">Monthly aggregates</span>
+        </div>
+        <div class="p-6 flex-1 relative flex items-center justify-center">
+            <div class="w-full h-full max-h-[280px]">
+                <canvas id="profitAnalysisChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Category Revenue (Pie/Donut) -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex flex-col h-[380px]">
+        <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline-md text-headline-md text-on-surface">Revenue by Category</h2>
+        </div>
+        <div class="p-6 flex-1 flex items-center justify-center relative">
+            <div class="w-full h-full max-h-[280px]">
+                <canvas id="categoryRevenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI ML Forecasting Results Panel -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm mt-6">
+    <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+        <div>
+            <h3 class="font-headline-md text-headline-md text-on-surface">ML Demand Forecasting Registry</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Predicted demand for the next month based on historical seasonal regression models.</p>
+        </div>
+        <span class="px-3 py-1 bg-primary/10 text-primary border border-primary/20 text-xs font-semibold rounded font-mono-label">Regression Fit Enabled</span>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse whitespace-nowrap">
+            <thead>
+                <tr class="bg-surface-bright border-b border-outline-variant font-label-md text-label-md text-secondary">
+                    <th class="py-3 px-5 font-medium">SKU</th>
+                    <th class="py-3 px-5 font-medium">Product Name</th>
+                    <th class="py-3 px-5 font-medium text-right">Stock</th>
+                    <th class="py-3 px-5 font-medium text-right">Est. Next Month Demand</th>
+                    <th class="py-3 px-5 font-medium text-right">Recommended Reorder</th>
+                    <th class="py-3 px-5 font-medium text-center">Shortage Risk</th>
+                    <th class="py-3 px-5 font-medium text-center">Dead Stock Prob.</th>
+                    <th class="py-3 px-5 font-medium text-center">Confidence Score</th>
+                    <th class="py-3 px-5 font-medium text-right">Procure</th>
+                </tr>
+            </thead>
+            <tbody id="forecast-table-body" class="font-body-sm text-body-sm">
+                <!-- Dynamically populated from API /api/forecast -->
+                <tr>
+                    <td colspan="9" class="py-10 text-center text-outline">Running forecasting models...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ANOMALY DETECTION REPORT MODAL -->
+<div id="anomaly-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl w-full max-w-lg overflow-hidden animate-scaleUp">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-error">warning</span>
+                Z-Score Anomaly Report
+            </h3>
+            <button onclick="app.closeAnomalyModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="p-6 space-y-4">
+            <p class="font-body-sm text-body-sm text-on-surface-variant">The anomaly detection engine evaluates product sales history and flags items exceeding 2.0 standard deviations from their moving averages.</p>
+            
+            <div id="anomaly-modal-results" class="space-y-2 overflow-y-auto max-h-[40vh] pr-2">
+                <!-- Dynamically populated -->
+            </div>
+            
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+                <button type="button" onclick="app.closeAnomalyModal()" class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded transition-colors shadow-sm">Close Report</button>
+            </div>
+        </div>
+    </div>
+</div>

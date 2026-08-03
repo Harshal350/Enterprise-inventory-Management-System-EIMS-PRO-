@@ -1,0 +1,127 @@
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Inventory Overview</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Manage and track product stock levels, batches, and adjustments across all warehouse locations.</p>
+    </div>
+    <div class="flex items-center gap-3">
+        <button onclick="app.exportProductsExcel()" class="h-9 px-3 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md rounded flex items-center gap-2 hover:bg-surface-container-high transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Export Excel
+        </button>
+        <button onclick="app.navigate('products')" class="h-9 px-4 bg-primary-container text-white font-label-md text-label-md rounded flex items-center gap-2 hover:bg-primary transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Manage Products
+        </button>
+    </div>
+</div>
+
+<!-- Main Data Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant flex flex-col min-h-[500px]">
+    <!-- Table Toolbar -->
+    <div class="p-4 border-b border-outline-variant flex flex-wrap gap-3 items-center justify-between bg-surface-bright rounded-t-lg">
+        <!-- Filters -->
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <select id="inv-filter-warehouse" onchange="app.renderInventory()" class="h-8 pl-3 pr-8 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md rounded focus:ring-0 focus:border-primary-container">
+                    <option value="all">All Warehouses</option>
+                    <option value="w1">Main Warehouse WH-001</option>
+                    <option value="w2">West Coast WH-002</option>
+                    <option value="w3">East Coast WH-003</option>
+                </select>
+            </div>
+            <div class="relative">
+                <select id="inv-filter-category" onchange="app.renderInventory()" class="h-8 pl-3 pr-8 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md rounded focus:ring-0 focus:border-primary-container">
+                    <option value="all">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Apparel">Apparel</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Automotives">Automotives</option>
+                    <option value="Health & Wellness">Health & Wellness</option>
+                </select>
+            </div>
+            <div class="h-5 w-px bg-outline-variant mx-1"></div>
+            <label class="flex items-center gap-2 cursor-pointer group">
+                <input id="inv-filter-lowstock" onchange="app.renderInventory()" class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+                <span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Low Stock Only</span>
+            </label>
+        </div>
+        
+        <!-- Live Table Search -->
+        <div class="w-64">
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
+                <input id="inv-search-input" oninput="app.renderInventory()" class="w-full h-8 pl-8 pr-3 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all" placeholder="Search SKU, Name, Barcode..."/>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table Container (Scrollable) -->
+    <div class="flex-1 overflow-auto bg-surface-container-lowest">
+        <table class="w-full text-left border-collapse whitespace-nowrap">
+            <thead class="sticky top-0 bg-surface-bright z-10 shadow-[0_1px_0_0_#e2e8f0]">
+                <tr>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Barcode</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant w-48">SKU / Product Name</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Category</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Warehouse</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Batch / Expiry</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Current Stock</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Reorder Pt</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-center">Status</th>
+                    <th class="px-5 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="font-body-sm text-body-sm">
+                <!-- Dynamically populated from API -->
+                <tr>
+                    <td colspan="9" class="py-10 text-center text-outline">Loading products list...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination Footer -->
+    <div class="p-3 border-t border-outline-variant bg-surface-bright rounded-b-lg flex items-center justify-between">
+        <span id="inventory-pagination-text" class="font-body-sm text-body-sm text-on-surface-variant">Showing 0 of 0 results</span>
+        <div class="flex items-center gap-4">
+            <span class="text-xs text-outline">Click actions to adjust stock counts manually.</span>
+        </div>
+    </div>
+</div>
+
+<!-- STOCK ADJUSTMENT MODAL -->
+<div id="adjustment-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl w-full max-w-md overflow-hidden animate-scaleUp">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Adjust Inventory Level</h3>
+            <button onclick="app.closeAdjustmentModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <form id="adjustment-form" onsubmit="app.handleAdjustmentSubmit(event)" class="p-6 space-y-4">
+            <input type="hidden" id="adj-product-id"/>
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Product SKU / Name</label>
+                <div id="adj-product-info" class="p-2.5 bg-surface-container border border-outline-variant rounded font-body-md text-body-md text-on-surface">Product details</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Current Stock</label>
+                    <div id="adj-current-stock" class="p-2.5 bg-surface-container border border-outline-variant rounded font-mono-label text-mono-label text-on-surface text-center">0</div>
+                </div>
+                <div>
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="adj-new-stock">New Stock Count</label>
+                    <input id="adj-new-stock" required type="number" min="0" class="block w-full h-[40px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-mono-label text-mono-label text-center"/>
+                </div>
+            </div>
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="adj-notes">Adjustment Reason</label>
+                <textarea id="adj-notes" placeholder="e.g., Stock count correction, damaged units discarded..." class="block w-full p-3 border border-outline-variant rounded font-body-sm text-body-sm focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container bg-transparent" rows="3"></textarea>
+            </div>
+            
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-outline-variant">
+                <button type="button" onclick="app.closeAdjustmentModal()" class="px-4 py-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md text-label-md rounded transition-colors">Cancel</button>
+                <button type="submit" class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded transition-colors shadow-sm">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>

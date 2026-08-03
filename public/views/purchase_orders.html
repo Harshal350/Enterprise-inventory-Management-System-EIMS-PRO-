@@ -1,0 +1,125 @@
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+    <div>
+        <h2 class="font-display text-display text-on-background">Purchase Orders</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage and track your procurement and replenishment workflow.</p>
+    </div>
+    <button onclick="app.openPOModal()" class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-primary transition-colors shadow-sm">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        New Purchase Order
+    </button>
+</div>
+
+<!-- Metric Cards (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-card-gap mb-6">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group shadow-sm">
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Active POs</span>
+        <div>
+            <span id="po-count-total" class="font-headline-lg text-headline-lg text-on-background">...</span>
+            <span class="font-body-sm text-body-sm text-secondary ml-2 flex items-center inline-flex">
+                Live Counts
+            </span>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group shadow-sm">
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pending Orders</span>
+        <div>
+            <span id="po-count-pending" class="font-headline-lg text-headline-lg text-on-background">...</span>
+            <span class="font-body-sm text-body-sm text-tertiary ml-2">Awaiting Approval</span>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group shadow-sm">
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Approved / In Transit</span>
+        <div>
+            <span id="po-count-transit" class="font-headline-lg text-headline-lg text-on-background">...</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant ml-2">Arriving soon</span>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group bg-gradient-to-br from-primary-fixed to-surface-container-lowest shadow-sm">
+        <span class="font-label-md text-label-md text-on-primary-fixed uppercase tracking-wider">Monthly spend</span>
+        <div>
+            <span id="po-total-spend" class="font-headline-lg text-headline-lg text-on-primary-fixed-variant">...</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Data View -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+    <!-- Filters Header -->
+    <div class="p-4 border-b border-outline-variant bg-surface-bright flex flex-col sm:flex-row justify-between items-center gap-4 rounded-t-xl">
+        <div class="flex items-center gap-3">
+            <select id="po-filter-status" onchange="app.renderPOs()" class="h-8 pl-3 pr-8 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md rounded focus:ring-0 focus:border-primary-container">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending Approval</option>
+                <option value="Approved">Approved</option>
+                <option value="Received">Received & Logged</option>
+            </select>
+        </div>
+        <div class="relative w-64">
+            <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[16px] text-outline">search</span>
+            <input id="po-search-input" oninput="app.renderPOs()" class="w-full pl-8 pr-3 h-8 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search PO numbers..."/>
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-bright border-b border-outline-variant font-label-md text-label-md text-secondary">
+                    <th class="py-3 px-5 font-medium">PO Number</th>
+                    <th class="py-3 px-5 font-medium">Supplier</th>
+                    <th class="py-3 px-5 font-medium">Date Issued</th>
+                    <th class="py-3 px-5 font-medium text-right">Total Items</th>
+                    <th class="py-3 px-5 font-medium text-right">Est Amount</th>
+                    <th class="py-3 px-5 font-medium text-center">Status</th>
+                    <th class="py-3 px-5 font-medium">Workflow Actions</th>
+                    <th class="py-3 px-5 font-medium text-right">PDF</th>
+                </tr>
+            </thead>
+            <tbody id="po-table-body" class="font-body-sm text-body-sm">
+                <!-- Dynamically populated from API -->
+                <tr>
+                    <td colspan="8" class="py-10 text-center text-outline">Loading purchase orders...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-3 border-t border-outline-variant bg-surface-bright flex justify-between items-center rounded-b-xl">
+        <span id="po-pagination-text" class="font-body-sm text-body-sm text-on-surface-variant">Showing 0 POs</span>
+    </div>
+</div>
+
+<!-- NEW PO CREATOR MODAL -->
+<div id="po-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl w-full max-w-lg overflow-hidden animate-scaleUp">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Raise Purchase Order</h3>
+            <button onclick="app.closePOModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <form id="po-form" onsubmit="app.handlePOSubmit(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="po-supplier">Select Supplier *</label>
+                <select id="po-supplier" required class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-sm text-body-sm bg-transparent">
+                    <!-- Populated dynamically -->
+                </select>
+            </div>
+            
+            <div class="border-t border-outline-variant pt-3">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="font-label-md text-label-md text-on-surface">Order Items</h4>
+                    <button type="button" onclick="app.addPOItemRow()" class="text-xs text-primary hover:underline flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">add</span> Add Item
+                    </button>
+                </div>
+                <div id="po-items-container" class="space-y-2">
+                    <!-- PO Item rows injected dynamically -->
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+                <button type="button" onclick="app.closePOModal()" class="px-4 py-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md text-label-md rounded transition-colors">Cancel</button>
+                <button type="submit" class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded transition-colors shadow-sm">Place PO Draft</button>
+            </div>
+        </form>
+    </div>
+</div>

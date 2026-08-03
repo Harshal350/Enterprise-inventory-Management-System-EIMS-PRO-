@@ -1,0 +1,636 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Jane Admin",
+      "email": "admin@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Administrator",
+      "status": "Active"
+    },
+    {
+      "id": "u2",
+      "name": "Mark Manager",
+      "email": "manager@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Inventory Manager",
+      "status": "Active"
+    },
+    {
+      "id": "u3",
+      "name": "Sarah Staff",
+      "email": "staff@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Warehouse Staff",
+      "status": "Active"
+    },
+    {
+      "id": "u4",
+      "name": "Paul Procurement",
+      "email": "procurement@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Procurement Officer",
+      "status": "Active"
+    },
+    {
+      "id": "u5",
+      "name": "Alex Sales",
+      "email": "sales@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Sales Executive",
+      "status": "Active"
+    },
+    {
+      "id": "u6",
+      "name": "David Auditor",
+      "email": "auditor@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Auditor",
+      "status": "Active"
+    },
+    {
+      "id": "u_e3a358db",
+      "name": "Verification Admin",
+      "email": "testadmin@eimspro.com",
+      "password": "$2a$10$IT5Zd1FyD66LZZusqtNpWu2/LHpfk5f6NtdxMXkZxdnUML5qixWa6",
+      "role": "Administrator",
+      "status": "Active"
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "c1",
+      "category_name": "Electronics"
+    },
+    {
+      "category_id": "c2",
+      "category_name": "Apparel"
+    },
+    {
+      "category_id": "c3",
+      "category_name": "Home & Kitchen"
+    },
+    {
+      "category_id": "c4",
+      "category_name": "Automotives"
+    },
+    {
+      "category_id": "c5",
+      "category_name": "Health & Wellness"
+    }
+  ],
+  "warehouses": [
+    {
+      "warehouse_id": "w1",
+      "name": "Main Warehouse WH-001",
+      "address": "100 Logistics Blvd, Chicago, IL",
+      "capacity": 50000,
+      "current_occupancy": 15800
+    },
+    {
+      "warehouse_id": "w2",
+      "name": "West Coast Fulfillment WH-002",
+      "address": "500 Port Ave, Seattle, WA",
+      "capacity": 30000,
+      "current_occupancy": 8450
+    },
+    {
+      "warehouse_id": "w3",
+      "name": "East Coast Logistics WH-003",
+      "address": "75 Shipping Dr, Newark, NJ",
+      "capacity": 40000,
+      "current_occupancy": 11200
+    }
+  ],
+  "suppliers": [
+    {
+      "supplier_id": "s1",
+      "company_name": "Zenith Electronics Corp",
+      "contact": "John Doe (sales@zenith.com)",
+      "rating": 4.8
+    },
+    {
+      "supplier_id": "s2",
+      "company_name": "Prime Apparel Wholesale",
+      "contact": "Mary Smith (mary@primeapparel.com)",
+      "rating": 4.2
+    },
+    {
+      "supplier_id": "s3",
+      "company_name": "Apex Logistics & Goods",
+      "contact": "Bob Johnson (contact@apexgoods.com)",
+      "rating": 4.5
+    },
+    {
+      "supplier_id": "s4",
+      "company_name": "Global Parts Co",
+      "contact": "Helen Carter (helen@globalparts.com)",
+      "rating": 3.9
+    }
+  ],
+  "products": [
+    {
+      "product_id": "p1",
+      "SKU": "EL-T500-BK",
+      "barcode": "880947650123",
+      "name": "Titanium X500 Smartphone",
+      "category": "Electronics",
+      "brand": "Zenith",
+      "unit_price": 599.99,
+      "stock": 250,
+      "reorder_level": 80,
+      "warehouse_id": "w1",
+      "batch_no": "BCH-EL-102",
+      "expiry_date": "2029-12-31",
+      "sales_history": [
+        105,
+        98,
+        120,
+        115,
+        130,
+        145,
+        140,
+        122,
+        118,
+        125,
+        135,
+        150
+      ]
+    },
+    {
+      "product_id": "p2",
+      "SKU": "EL-N900-SL",
+      "barcode": "880947650124",
+      "name": "Nexus Ultra Slim Laptop",
+      "category": "Electronics",
+      "brand": "Zenith",
+      "unit_price": 1099.99,
+      "stock": 45,
+      "reorder_level": 15,
+      "warehouse_id": "w1",
+      "batch_no": "BCH-EL-105",
+      "expiry_date": "2029-10-30",
+      "sales_history": [
+        20,
+        18,
+        25,
+        22,
+        28,
+        35,
+        30,
+        24,
+        26,
+        29,
+        33,
+        40
+      ]
+    },
+    {
+      "product_id": "p3",
+      "SKU": "AP-JK04-BL",
+      "barcode": "400123456789",
+      "name": "Classic Denim Jacket Blue",
+      "category": "Apparel",
+      "brand": "Prime",
+      "unit_price": 79.99,
+      "stock": 500,
+      "reorder_level": 100,
+      "warehouse_id": "w2",
+      "batch_no": "BCH-AP-301",
+      "expiry_date": "2031-01-01",
+      "sales_history": [
+        220,
+        190,
+        210,
+        180,
+        150,
+        120,
+        90,
+        110,
+        160,
+        240,
+        280,
+        310
+      ]
+    },
+    {
+      "product_id": "p4",
+      "SKU": "HM-BL42-WT",
+      "barcode": "501234567890",
+      "name": "Smart Blender 800W",
+      "category": "Home & Kitchen",
+      "brand": "Apex",
+      "unit_price": 129.99,
+      "stock": 25,
+      "reorder_level": 50,
+      "warehouse_id": "w2",
+      "batch_no": "BCH-HM-881",
+      "expiry_date": "2028-06-15",
+      "sales_history": [
+        45,
+        42,
+        50,
+        48,
+        55,
+        62,
+        58,
+        49,
+        52,
+        60,
+        68,
+        75
+      ]
+    },
+    {
+      "product_id": "p5",
+      "SKU": "AP-SH12-RD",
+      "barcode": "400123456790",
+      "name": "Sports Running Shoes Red",
+      "category": "Apparel",
+      "brand": "Prime",
+      "unit_price": 89.99,
+      "stock": 10,
+      "reorder_level": 30,
+      "warehouse_id": "w3",
+      "batch_no": "BCH-AP-305",
+      "expiry_date": "2030-05-10",
+      "sales_history": [
+        80,
+        75,
+        90,
+        85,
+        95,
+        110,
+        105,
+        92,
+        88,
+        100,
+        115,
+        125
+      ]
+    },
+    {
+      "product_id": "p6",
+      "SKU": "AU-WP30-GY",
+      "barcode": "301234567891",
+      "name": "Winter Wiper Blades 30in",
+      "category": "Automotives",
+      "brand": "Global",
+      "unit_price": 24.99,
+      "stock": 400,
+      "reorder_level": 80,
+      "warehouse_id": "w3",
+      "batch_no": "BCH-AU-055",
+      "expiry_date": "2027-11-20",
+      "sales_history": [
+        10,
+        8,
+        12,
+        15,
+        25,
+        45,
+        30,
+        20,
+        35,
+        90,
+        180,
+        210
+      ]
+    },
+    {
+      "product_id": "p7",
+      "SKU": "HW-VM50-WT",
+      "barcode": "701234567892",
+      "name": "Multivitamin Complex 90 Tabs",
+      "category": "Health & Wellness",
+      "brand": "Apex",
+      "unit_price": 19.99,
+      "stock": 80,
+      "reorder_level": 150,
+      "warehouse_id": "w1",
+      "batch_no": "BCH-HW-441",
+      "expiry_date": "2026-09-15",
+      "sales_history": [
+        240,
+        230,
+        260,
+        250,
+        270,
+        290,
+        280,
+        265,
+        255,
+        280,
+        300,
+        310
+      ]
+    },
+    {
+      "product_id": "p8",
+      "SKU": "EL-CB10-BK",
+      "barcode": "880947650129",
+      "name": "USB-C Fast Charging Cable 1m",
+      "category": "Electronics",
+      "brand": "Zenith",
+      "unit_price": 14.99,
+      "stock": 1500,
+      "reorder_level": 200,
+      "warehouse_id": "w1",
+      "batch_no": "BCH-EL-201",
+      "expiry_date": "2035-12-31",
+      "sales_history": [
+        450,
+        420,
+        480,
+        460,
+        500,
+        550,
+        530,
+        490,
+        470,
+        520,
+        560,
+        600
+      ]
+    },
+    {
+      "product_id": "p_078993ac",
+      "SKU": "EL-T999-BK_31",
+      "barcode": "596736232813",
+      "name": "Integrated Test Product",
+      "category": "Electronics",
+      "brand": "TestBrand",
+      "unit_price": 15.99,
+      "stock": 90,
+      "reorder_level": 25,
+      "warehouse_id": "w1",
+      "batch_no": "BCH-167",
+      "expiry_date": "2027-08-03",
+      "sales_history": [
+        26,
+        83,
+        10,
+        54,
+        49,
+        38,
+        15,
+        68,
+        95,
+        87,
+        50,
+        80
+      ]
+    },
+    {
+      "product_id": "p_fa3f3993",
+      "SKU": "EL-T999-BK_31",
+      "barcode": "596736232813",
+      "name": "Integrated Test Product",
+      "category": "Electronics",
+      "brand": "TestBrand",
+      "unit_price": 15.99,
+      "stock": 30,
+      "reorder_level": 25,
+      "warehouse_id": "w2",
+      "batch_no": "BCH-167-T",
+      "expiry_date": "2027-08-03",
+      "sales_history": [
+        26,
+        83,
+        10,
+        54,
+        49,
+        38,
+        15,
+        68,
+        95,
+        87,
+        50,
+        80
+      ]
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_id": "PO-2026-001",
+      "supplier_id": "s1",
+      "date": "2026-07-15",
+      "status": "Received",
+      "items": [
+        {
+          "sku": "EL-T500-BK",
+          "quantity": 100,
+          "unit_price": 450
+        }
+      ]
+    },
+    {
+      "po_id": "PO-2026-002",
+      "supplier_id": "s3",
+      "date": "2026-08-01",
+      "status": "Approved",
+      "items": [
+        {
+          "sku": "HM-BL42-WT",
+          "quantity": 50,
+          "unit_price": 90
+        }
+      ]
+    },
+    {
+      "po_id": "PO-2026-003",
+      "supplier_id": "s2",
+      "date": "2026-08-03",
+      "status": "Pending",
+      "items": [
+        {
+          "sku": "AP-SH12-RD",
+          "quantity": 100,
+          "unit_price": 55
+        }
+      ]
+    },
+    {
+      "po_id": "PO-2026-190",
+      "supplier_id": "s1",
+      "date": "2026-08-03",
+      "status": "Pending",
+      "items": [
+        {
+          "sku": "EL-T500-BK",
+          "quantity": 200,
+          "unit_price": 450
+        }
+      ]
+    }
+  ],
+  "sales_orders": [
+    {
+      "sales_id": "SO-2026-001",
+      "customer_name": "Acme Retailers",
+      "date": "2026-07-28",
+      "total_amount": 1439.97,
+      "items": [
+        {
+          "sku": "EL-T500-BK",
+          "quantity": 2,
+          "unit_price": 599.99
+        },
+        {
+          "sku": "HM-BL42-WT",
+          "quantity": 1,
+          "unit_price": 129.99
+        },
+        {
+          "sku": "AP-JK04-BL",
+          "quantity": 1,
+          "unit_price": 79.99
+        }
+      ],
+      "status": "Completed"
+    },
+    {
+      "sales_id": "SO-2026-002",
+      "customer_name": "Midwest Stores",
+      "date": "2026-08-02",
+      "total_amount": 3179.97,
+      "items": [
+        {
+          "sku": "EL-N900-SL",
+          "quantity": 2,
+          "unit_price": 1099.99
+        },
+        {
+          "sku": "AP-SH12-RD",
+          "quantity": 10,
+          "unit_price": 89.99
+        }
+      ],
+      "status": "Invoiced"
+    }
+  ],
+  "inventory_logs": [
+    {
+      "log_id": "log-001",
+      "product_id": "p1",
+      "action": "Stock Received",
+      "quantity": 100,
+      "warehouse_id": "w1",
+      "timestamp": "2026-07-15T10:30:00Z"
+    },
+    {
+      "log_id": "log-002",
+      "product_id": "p1",
+      "action": "Stock Dispatched",
+      "quantity": -2,
+      "warehouse_id": "w1",
+      "timestamp": "2026-07-28T14:22:00Z"
+    },
+    {
+      "log_id": "log-003",
+      "product_id": "p4",
+      "action": "Stock Dispatched",
+      "quantity": -1,
+      "warehouse_id": "w2",
+      "timestamp": "2026-07-28T14:22:00Z"
+    },
+    {
+      "log_id": "log-004",
+      "product_id": "p3",
+      "action": "Stock Dispatched",
+      "quantity": -1,
+      "warehouse_id": "w2",
+      "timestamp": "2026-07-28T14:22:00Z"
+    },
+    {
+      "log_id": "log-005",
+      "product_id": "p2",
+      "action": "Stock Dispatched",
+      "quantity": -2,
+      "warehouse_id": "w1",
+      "timestamp": "2026-08-02T09:15:00Z"
+    },
+    {
+      "log_id": "log-006",
+      "product_id": "p5",
+      "action": "Stock Dispatched",
+      "quantity": -10,
+      "warehouse_id": "w3",
+      "timestamp": "2026-08-02T09:15:00Z"
+    },
+    {
+      "log_id": "log_f06c4ad1",
+      "product_id": "p_078993ac",
+      "action": "Product Created",
+      "quantity": 120,
+      "warehouse_id": "w1",
+      "timestamp": "2026-08-03T19:04:13.018Z"
+    },
+    {
+      "log_id": "log_5ce5824b",
+      "product_id": "p_078993ac",
+      "action": "Transfer Out",
+      "quantity": -30,
+      "warehouse_id": "w1",
+      "timestamp": "2026-08-03T19:04:13.020Z"
+    },
+    {
+      "log_id": "log_eeac9218",
+      "product_id": "p_fa3f3993",
+      "action": "Transfer In",
+      "quantity": 30,
+      "warehouse_id": "w2",
+      "timestamp": "2026-08-03T19:04:13.020Z"
+    }
+  ],
+  "system_logs": [
+    {
+      "timestamp": "2026-08-03T19:05:35.367Z",
+      "user": "admin@eimspro.com",
+      "action": "User Login",
+      "details": "Successfully logged in. Role: Administrator"
+    },
+    {
+      "timestamp": "2026-08-03T19:04:13.027Z",
+      "user": "testadmin@eimspro.com",
+      "action": "Create PO",
+      "details": "Created Purchase Order PO-2026-190"
+    },
+    {
+      "timestamp": "2026-08-03T19:04:13.020Z",
+      "user": "testadmin@eimspro.com",
+      "action": "Stock Transfer",
+      "details": "Transferred 30 of EL-T999-BK_31 from WH w1 to WH w2"
+    },
+    {
+      "timestamp": "2026-08-03T19:04:13.018Z",
+      "user": "testadmin@eimspro.com",
+      "action": "Product Creation",
+      "details": "Created product EL-T999-BK_31 (Integrated Test Product) with stock 120"
+    },
+    {
+      "timestamp": "2026-08-03T19:04:13.015Z",
+      "user": "testadmin@eimspro.com",
+      "action": "User Login",
+      "details": "Successfully logged in. Role: Administrator"
+    },
+    {
+      "timestamp": "2026-08-03T19:04:12.941Z",
+      "user": "System",
+      "action": "User Registration",
+      "details": "Registered new user: testadmin@eimspro.com (Administrator)"
+    },
+    {
+      "timestamp": "2026-08-04T00:10:00Z",
+      "user": "admin@eimspro.com",
+      "action": "User Login",
+      "details": "Administrator signed in from IP 192.168.1.50"
+    },
+    {
+      "timestamp": "2026-08-04T00:15:30Z",
+      "user": "admin@eimspro.com",
+      "action": "System Config Update",
+      "details": "Low-stock alert threshold synchronized globally to 20%"
+    }
+  ]
+}

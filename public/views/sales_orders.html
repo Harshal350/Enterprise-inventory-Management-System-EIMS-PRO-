@@ -1,0 +1,117 @@
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div>
+        <h2 class="font-headline-lg text-headline-lg text-on-background">Sales Orders</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Track outgoing customer orders, print invoice slips, and manage sales returns.</p>
+    </div>
+    <div class="flex items-center gap-2">
+        <button onclick="app.openSalesOrderModal()" class="h-9 px-4 rounded bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2 hover:bg-primary transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Create Sales Order
+        </button>
+    </div>
+</div>
+
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-card-gap">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-24 shadow-sm">
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Sales Invoices</span>
+        <div class="flex items-baseline gap-2">
+            <span id="sales-count-total" class="font-headline-lg text-headline-lg text-on-background">...</span>
+            <span class="text-xs text-outline">Processed</span>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-24 shadow-sm">
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Active Returns</span>
+        <div class="flex items-baseline gap-2">
+            <span id="sales-count-returns" class="font-headline-lg text-headline-lg text-on-background text-error">...</span>
+            <span class="text-xs text-outline">Returned Inventory</span>
+        </div>
+    </div>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between h-24 shadow-sm bg-gradient-to-br from-primary-fixed to-surface-container-lowest">
+        <span class="font-label-md text-label-md text-on-primary-fixed uppercase tracking-wider">Sales Revenue (YTD)</span>
+        <div class="flex items-baseline gap-2">
+            <span id="sales-revenue-total" class="font-headline-lg text-headline-lg text-on-primary-fixed-variant">...</span>
+        </div>
+    </div>
+</div>
+
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+    <!-- Filters Header -->
+    <div class="p-4 border-b border-outline-variant bg-surface-bright flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <select id="sales-filter-status" onchange="app.renderSalesOrders()" class="h-8 pl-3 pr-8 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md rounded focus:ring-0 focus:border-primary-container">
+                <option value="all">All Orders</option>
+                <option value="Completed">Completed</option>
+                <option value="Returned">Returned</option>
+            </select>
+        </div>
+        <div class="relative w-64">
+            <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[16px] text-outline">search</span>
+            <input id="sales-search-input" oninput="app.renderSalesOrders()" class="w-full pl-8 pr-3 h-8 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search customer or ID..."/>
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-bright border-b border-outline-variant font-label-md text-label-md text-secondary">
+                    <th class="py-3 px-5 font-medium">Order ID</th>
+                    <th class="py-3 px-5 font-medium">Customer</th>
+                    <th class="py-3 px-5 font-medium">Date</th>
+                    <th class="py-3 px-5 font-medium text-right">Items Count</th>
+                    <th class="py-3 px-5 font-medium text-right">Grand Total</th>
+                    <th class="py-3 px-5 font-medium text-center">Status</th>
+                    <th class="py-3 px-5 font-medium">Returns</th>
+                    <th class="py-3 px-5 font-medium text-right">Invoice PDF</th>
+                </tr>
+            </thead>
+            <tbody id="sales-table-body" class="font-body-sm text-body-sm">
+                <!-- Populated dynamically -->
+                <tr>
+                    <td colspan="8" class="py-10 text-center text-outline">Loading sales registry...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-3 border-t border-outline-variant bg-surface-bright flex justify-between items-center rounded-b-xl">
+        <span id="sales-pagination-text" class="font-body-sm text-body-sm text-on-surface-variant">Showing 0 orders</span>
+    </div>
+</div>
+
+<!-- NEW SALES ORDER MODAL -->
+<div id="sales-order-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl w-full max-w-lg overflow-hidden animate-scaleUp">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Generate Sales Invoice</h3>
+            <button onclick="app.closeSalesOrderModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <form id="sales-order-form" onsubmit="app.handleSalesOrderSubmit(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div id="sales-error" class="hidden text-error bg-error-container/20 border border-error/20 p-3 rounded-lg font-body-sm text-body-sm"></div>
+
+            <div>
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="sales-cust-name">Customer Name *</label>
+                <input id="sales-cust-name" required type="text" placeholder="e.g. Acme Retailers" class="block w-full h-[36px] px-3 border border-outline-variant rounded text-on-surface focus:ring-2 focus:ring-primary-container focus:ring-opacity-20 focus:border-primary-container font-body-md text-body-md bg-transparent"/>
+            </div>
+
+            <div class="border-t border-outline-variant pt-3">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="font-label-md text-label-md text-on-surface">Order Items</h4>
+                    <button type="button" onclick="app.addSalesItemRow()" class="text-xs text-primary hover:underline flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">add</span> Add Item
+                    </button>
+                </div>
+                <div id="sales-items-container" class="space-y-2">
+                    <!-- Dynamic row elements injected here -->
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+                <button type="button" onclick="app.closeSalesOrderModal()" class="px-4 py-2 border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md text-label-md rounded transition-colors">Cancel</button>
+                <button type="submit" class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded transition-colors shadow-sm">Process Invoice</button>
+            </div>
+        </form>
+    </div>
+</div>

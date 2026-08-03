@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface dark:bg-inverse-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EIMS - Inventory Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline": "#737686",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dbe1ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#0053db",
+                        "on-surface-variant": "#434655",
+                        "on-primary-container": "#eeefff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "secondary": "#505f76",
+                        "surface-container": "#eceef0",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "tertiary": "#943700",
+                        "inverse-primary": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2563eb",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-container": "#54647a",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#004ac6",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-dim": "#d8dadc",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#bc4800"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "sidebar-width": "260px",
+                        "card-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["12px", { "lineHeight": "16px", "fontWeight": "450" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full flex overflow-hidden font-body-md text-on-surface bg-surface">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen sticky top-0 left-0 bg-surface border-r border-outline-variant flex flex-col h-full py-unit px-4 z-50">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 mb-6 px-3 py-2">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">warehouse</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">EIMS Pro</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Enterprise Tier</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto space-y-1 pr-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-medium hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">package_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span>Categories</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+<span>Warehouses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+<span>Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span>Purchase Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Sales Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">sync_alt</span>
+<span>Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Customers</span>
+</a>
+<div class="pt-4 pb-2">
+<p class="px-3 font-label-md text-label-md text-outline tracking-wider uppercase text-[10px]">Analytics &amp; Tools</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span>AI Insights</span>
+</a>
+<div class="pt-4 pb-2">
+<p class="px-3 font-label-md text-label-md text-outline tracking-wider uppercase text-[10px]">Administration</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person_search</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- CTA -->
+<div class="mt-auto pt-4 border-t border-outline-variant/50">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md h-10 rounded-lg flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create New Order
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-background">
+<!-- TopNavBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface border-b border-outline-variant flex justify-between items-center px-container-padding flex-shrink-0">
+<!-- Search Bar (Left per JSON) -->
+<div class="flex-1 max-w-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-9 pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-md font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all outline-none" placeholder="Search inventory by SKU, name, or barcode..." type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+<kbd class="hidden sm:inline-block border border-outline-variant rounded bg-surface-container px-1.5 font-mono-label text-[10px] text-outline">⌘K</kbd>
+</div>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4 ml-8">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-primary relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[22px]">apps</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[22px]">help_outline</span>
+</button>
+</div>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a business user in a corporate setting, clean lighting, high resolution, minimalist background, B2B SaaS context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbG2YxnJTVE2VMcNDug8arMURxG-Lhp8ucx20ZfAc0Ghje804uXsQb1FCoDOGkK_K-doIn_BtD-Vx0TGy7Z-dwpsjxs06TaRmlaZBwB8uQyEOVZTjMdgOYh_A06HICaP9AQ-0AXSXnmskYTpkKr6uWaT5ZBAm0qVYPOyW2mM-mqlFffGVyB3IqZ_LMFpENM8989jPV0IIosqzUhZGiNLXGEqxiFOqP9hMav7Ofka7oSO9Tqp0NOSGS"/>
+<span class="font-label-md text-label-md text-on-surface hidden md:block">Profile</span>
+<span class="material-symbols-outlined text-outline text-[18px]">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Page Content Scrollable Area -->
+<div class="flex-1 overflow-auto p-container-padding">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Inventory Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage and track product stock levels across all warehouse locations.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="h-9 px-3 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md rounded flex items-center gap-2 hover:bg-surface-container-high transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+<div class="relative">
+<button class="h-9 px-3 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md rounded flex items-center gap-2 hover:bg-surface-container-high transition-colors shadow-sm">
+                            Bulk Actions
+                            <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+</div>
+<button class="h-9 px-4 bg-primary-container text-white font-label-md text-label-md rounded flex items-center gap-2 hover:bg-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Product
+                    </button>
+</div>
+</div>
+<!-- Main Data Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant flex flex-col h-[calc(100vh-220px)] min-h-[500px]">
+<!-- Table Toolbar -->
+<div class="p-4 border-b border-outline-variant flex flex-wrap gap-3 items-center justify-between bg-surface-bright rounded-t-lg">
+<!-- Filters -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">filter_list</span>
+<button class="h-8 pl-8 pr-3 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md rounded flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+                                Filter by: All Warehouses
+                                <span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+</div>
+<div class="relative hidden sm:block">
+<button class="h-8 px-3 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md rounded flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+                                Category: Electronics
+                                <span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+</div>
+<div class="h-5 w-px bg-outline-variant mx-1"></div>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Low Stock Only</span>
+</label>
+</div>
+<!-- View Toggles -->
+<div class="flex items-center bg-surface-container border border-outline-variant rounded p-0.5">
+<button class="p-1 bg-surface-container-lowest rounded shadow-sm text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+</button>
+<button class="p-1 text-outline hover:text-on-surface transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+</div>
+</div>
+<!-- Data Table Container (Scrollable) -->
+<div class="flex-1 overflow-auto bg-surface-container-lowest">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead class="sticky top-0 bg-surface-bright z-10 shadow-[0_1px_0_0_#e2e8f0]">
+<tr>
+<th class="w-10 px-4 py-3 border-b border-outline-variant">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Barcode</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant w-48">SKU / Product Name</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Warehouse</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">On Hand</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Reserved</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Available</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Unit Cost</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Selling Price</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-center">Status</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Last Counted</th>
+<th class="w-12 px-4 py-3 border-b border-outline-variant"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row 1 (Healthy) -->
+<tr class="hover:bg-surface-container-low transition-colors group h-12">
+<td class="px-4 py-2">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="w-16 h-8 bg-surface border border-outline-variant rounded flex items-center justify-center opacity-50 overflow-hidden" title="Barcode Image Placeholder">
+<div class="flex space-x-[1px] h-5 w-12 mx-auto justify-center">
+<div class="w-[1px] bg-black h-full"></div><div class="w-[2px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[3px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[2px] bg-black h-full"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate w-48">ThinkPad T14 Gen 3</span>
+<span class="font-mono-label text-mono-label text-outline">SKU-LP-8832</span>
+</div>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Main WH - Zone A</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">1,240</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-outline text-right">45</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right font-medium">1,195</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface-variant text-right">$850.00</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">$1,299.00</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#ecfdf5] text-[#065f46] border border-[#a7f3d0]">
+                                        Healthy
+                                    </span>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Low) -->
+<tr class="hover:bg-surface-container-low transition-colors group h-12">
+<td class="px-4 py-2">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="w-16 h-8 bg-surface border border-outline-variant rounded flex items-center justify-center opacity-50 overflow-hidden" title="Barcode Image Placeholder">
+<div class="flex space-x-[1px] h-5 w-12 mx-auto justify-center">
+<div class="w-[2px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[3px] bg-black h-full"></div><div class="w-[2px] bg-black h-full"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate w-48">Dell UltraSharp 27" 4K</span>
+<span class="font-mono-label text-mono-label text-outline">SKU-MN-4421</span>
+</div>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">East WH - Rack B4</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">32</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-outline text-right">12</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right font-medium">20</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface-variant text-right">$420.00</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">$650.00</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#fffbeb] text-[#b45309] border border-[#fde68a]">
+                                        Low Stock
+                                    </span>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Oct 20, 2023</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Critical) -->
+<tr class="hover:bg-surface-container-low transition-colors group h-12">
+<td class="px-4 py-2">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="w-16 h-8 bg-surface border border-outline-variant rounded flex items-center justify-center opacity-50 overflow-hidden" title="Barcode Image Placeholder">
+<div class="flex space-x-[1px] h-5 w-12 mx-auto justify-center">
+<div class="w-[1px] bg-black h-full"></div><div class="w-[3px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[2px] bg-black h-full"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate w-48">Logitech MX Master 3S</span>
+<span class="font-mono-label text-mono-label text-outline">SKU-MS-9092</span>
+</div>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Main WH - Zone C</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">5</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-outline text-right">4</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-error text-right font-bold">1</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface-variant text-right">$65.00</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">$99.99</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#fef2f2] text-[#b91c1c] border border-[#fecaca]">
+                                        Critical
+                                    </span>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Oct 26, 2023</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (Healthy) -->
+<tr class="hover:bg-surface-container-low transition-colors group h-12">
+<td class="px-4 py-2">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container/20 w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="w-16 h-8 bg-surface border border-outline-variant rounded flex items-center justify-center opacity-50 overflow-hidden" title="Barcode Image Placeholder">
+<div class="flex space-x-[1px] h-5 w-12 mx-auto justify-center">
+<div class="w-[2px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[2px] bg-black h-full"></div><div class="w-[1px] bg-black h-full"></div><div class="w-[2px] bg-black h-full"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate w-48">Keychron K8 Wireless</span>
+<span class="font-mono-label text-mono-label text-outline">SKU-KB-1123</span>
+</div>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Main WH - Zone C</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">450</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-outline text-right">15</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right font-medium">435</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface-variant text-right">$55.00</td>
+<td class="px-4 py-2 font-mono-label text-mono-label text-on-surface text-right">$89.00</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#ecfdf5] text-[#065f46] border border-[#a7f3d0]">
+                                        Healthy
+                                    </span>
+</td>
+<td class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant">Oct 15, 2023</td>
+<td class="px-4 py-2 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-3 border-t border-outline-variant bg-surface-bright rounded-b-lg flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing <span class="font-medium text-on-surface">1</span> to <span class="font-medium text-on-surface">4</span> of <span class="font-medium text-on-surface">2,492</span> results</span>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rows per page:</span>
+<select class="h-8 py-0 pl-2 pr-6 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-0">
+<option>50</option>
+<option>100</option>
+<option>250</option>
+</select>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded text-outline hover:bg-surface-container-high hover:text-on-surface disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary-container/10 text-primary-container font-medium text-body-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container-high font-medium text-body-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container-high font-medium text-body-sm">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container-high font-medium text-body-sm">50</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-outline hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

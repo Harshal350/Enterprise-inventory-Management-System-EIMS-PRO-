@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warehouses - EIMS Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline": "#737686",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dbe1ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#0053db",
+                        "on-surface-variant": "#434655",
+                        "on-primary-container": "#eeefff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "secondary": "#505f76",
+                        "surface-container": "#eceef0",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "tertiary": "#943700",
+                        "inverse-primary": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2563eb",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-container": "#54647a",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#004ac6",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-dim": "#d8dadc",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#bc4800"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "sidebar-width": "260px",
+                        "card-gap": "20px"
+                    },
+                    fontFamily: {
+                        "mono-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "mono-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Progress Bar Animation */
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+        .progress-bar-fill {
+            animation: fillProgress 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-full font-body-md flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline w-sidebar-width h-screen sticky top-0 left-0 hidden md:flex flex-col py-unit px-4 shrink-0 z-50 shadow-sm">
+<div class="flex items-center gap-3 px-3 py-4 mb-2">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                E
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim leading-none">EIMS Pro</h1>
+<span class="font-label-md text-label-md text-outline">Enterprise Tier</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg py-2.5 mb-6 flex items-center justify-center gap-2 hover:bg-primary transition-colors hover:text-white shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            Create New Order
+        </button>
+<nav class="flex-1 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="package_2">package_2</span>
+<span class="font-body-md text-body-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="category">category</span>
+<span class="font-body-md text-body-md">Categories</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-lg font-medium active:scale-[0.98] duration-200 shadow-sm border border-secondary-container/50" href="#">
+<span class="material-symbols-outlined fill text-[20px]" data-icon="warehouse" data-weight="fill">warehouse</span>
+<span class="font-body-md text-body-md">Warehouses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="handshake">handshake</span>
+<span class="font-body-md text-body-md">Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-body-md text-body-md">Purchase Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-md text-body-md">Sales Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="sync_alt">sync_alt</span>
+<span class="font-body-md text-body-md">Transfers</span>
+</a>
+<div class="h-4"></div> <!-- Spacer -->
+<div class="px-3 pb-2 pt-1 text-[11px] font-semibold text-outline uppercase tracking-wider">System</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assessment">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-[0.98] duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="pt-4 mt-2 border-t border-outline-variant/50">
+<div class="flex items-center gap-3 px-2">
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot of an enterprise user, warm lighting, neutral background, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHAm41fc0_eavO7DQiTTfHbFp2xE10YlTnd7ZMcB5IcfKretL0H5jzKFq0jW-3ZspemlXg3ix1jvf9599lWfjt2RQmm4IFQ7QIIvGWKuKq8EDrmE2i8azYEPjMfVFXsIII2hduaS4ayjmF2Q0rMRsBvdLHVms69duwwAPEGCL5_LQGqv2Tl4qMowtQlgzBq2pqbf8KqQ8vOhlBLngSKppQl6EYnPjEzPKzOantmch2ZDM3VQxyyLwz"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Admin User</p>
+<p class="text-[11px] text-outline truncate">admin@eims.pro</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#F8FAFC]">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface h-16 w-full sticky top-0 z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center px-container-padding shadow-sm shrink-0">
+<!-- Mobile Menu Toggle & Brand (Visible only on mobile) -->
+<div class="md:hidden flex items-center gap-3">
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">EIMS</span>
+</div>
+<!-- Search (Left aligned as per JSON) -->
+<div class="hidden md:flex flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-outline">search</span>
+<input class="w-full h-9 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container transition-all" placeholder="Search warehouses, SKUs, orders..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-1 md:gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer relative">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer hidden sm:block">
+<span class="material-symbols-outlined text-[20px]" data-icon="apps">apps</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer hidden sm:block">
+<span class="material-symbols-outlined text-[20px]" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2 hidden sm:block"></div>
+<button class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors">
+<img alt="User Profile" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-alt="A small, professional headshot of an enterprise user, warm lighting, neutral background, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJrV5oh8RvgjkFzkVLjxG0HlegiDIE7iMZFxHe1xNek3eio-hP8OXmbbc1aILt1QKjonhFe08i1fqFoQkeIIGuoZm2_P34AZ1K5boL7SIyS3uH8WBmUtdh0vbBBTLYHmVvAW1XeDIwLcViUd6h1r3beSNDKSRtdOhAX2LExUGd_WysD9okd2pk0gH87WMLOa7I68dgFhl8rylMYzZDnFf2eCXhbqnsk7cAU_GF9fl9BIsAxqEqwFOa"/>
+<span class="font-label-md text-label-md hidden sm:block">Profile</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto p-container-padding">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Warehouses</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage and monitor your distribution network</p>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md h-9 px-4 rounded-lg flex items-center gap-2 hover:bg-primary transition-colors shadow-sm self-start sm:self-auto">
+<span class="material-symbols-outlined text-[18px]">add_business</span>
+                    Add Warehouse
+                </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-card-gap">
+<!-- Main Warehouse Cards (Takes up 2 columns on lg screens) -->
+<div class="lg:col-span-2 space-y-card-gap">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Warehouse Card 1 -->
+<div class="bg-white rounded-xl border border-outline-variant/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col group hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition-shadow">
+<div class="p-5 border-b border-outline-variant/30 bg-surface-container-lowest flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary-container text-[20px]">warehouse</span>
+<h3 class="font-headline-md text-[16px] font-semibold text-on-background">North Distribution Center</h3>
+</div>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Chicago, IL
+                                    </p>
+</div>
+<span class="bg-primary-fixed/30 text-primary-fixed-dim border border-primary-fixed text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">Primary</span>
+</div>
+<div class="p-5 flex-1 flex flex-col gap-4">
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label-md text-[11px] text-outline uppercase tracking-wider mb-1">Total Value</p>
+<p class="font-mono-label text-[16px] text-on-background">$4.2M</p>
+</div>
+<div>
+<p class="font-label-md text-[11px] text-outline uppercase tracking-wider mb-1">Active POs</p>
+<p class="font-mono-label text-[16px] text-on-background">12</p>
+</div>
+</div>
+<!-- Capacity Progress -->
+<div class="mt-auto pt-2">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Capacity Utilization</span>
+<span class="font-mono-label text-mono-label text-on-background">82%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container progress-bar-fill rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-2 pt-4 border-t border-outline-variant/30">
+<img alt="Manager" class="w-6 h-6 rounded-full object-cover" data-alt="A tiny avatar portrait of a warehouse manager, professional, modern corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVFs3Fp9Vevqiaa3xPlqj4ReYJtAt9Rg06D5sCn-UNtw4zX1eWFlSyamtyZDx0SD78e9SHlb448DLbn4FWp9fOtfLsUZqhRjBH4qwukCI358npiwt6gD_WfenJ9BKqFNCHT9mXLp66zT8BLi8tI3q1CJSU3ABLNKQ3raPdmDjZUS37MNLh8T9JPGLPqO7FdRlXOwsmrs4OiZOPZ2KY92k8N-tHXrQCqnBQvPUIIl0XywYp6ZU_65VT"/>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Managed by Sarah J.</span>
+</div>
+</div>
+</div>
+<!-- Warehouse Card 2 -->
+<div class="bg-white rounded-xl border border-outline-variant/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col group hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition-shadow">
+<div class="p-5 border-b border-outline-variant/30 bg-surface-container-lowest flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-outline text-[20px]">warehouse</span>
+<h3 class="font-headline-md text-[16px] font-semibold text-on-background">East Coast Hub</h3>
+</div>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Newark, NJ
+                                    </p>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant border border-outline-variant/50 text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">Secondary</span>
+</div>
+<div class="p-5 flex-1 flex flex-col gap-4">
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label-md text-[11px] text-outline uppercase tracking-wider mb-1">Total Value</p>
+<p class="font-mono-label text-[16px] text-on-background">$1.8M</p>
+</div>
+<div>
+<p class="font-label-md text-[11px] text-outline uppercase tracking-wider mb-1">Active POs</p>
+<p class="font-mono-label text-[16px] text-on-background">5</p>
+</div>
+</div>
+<!-- Capacity Progress -->
+<div class="mt-auto pt-2">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Capacity Utilization</span>
+<span class="font-mono-label text-mono-label text-on-background">45%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary progress-bar-fill rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-2 pt-4 border-t border-outline-variant/30">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-on-surface-variant">
+                                        MR
+                                    </div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Managed by Mark R.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transfers Table -->
+<div class="bg-white rounded-xl border border-outline-variant/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
+<div class="px-5 py-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-[16px] font-semibold text-on-background">Recent Transfers</h3>
+<button class="text-primary-container text-sm font-medium hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/40 bg-surface/50">
+<th class="px-5 py-3 font-label-md text-[12px] text-outline uppercase tracking-wider font-medium">ID</th>
+<th class="px-5 py-3 font-label-md text-[12px] text-outline uppercase tracking-wider font-medium">Origin</th>
+<th class="px-5 py-3 font-label-md text-[12px] text-outline uppercase tracking-wider font-medium">Destination</th>
+<th class="px-5 py-3 font-label-md text-[12px] text-outline uppercase tracking-wider font-medium text-right">Items</th>
+<th class="px-5 py-3 font-label-md text-[12px] text-outline uppercase tracking-wider font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface-variant">
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container-low/50 transition-colors">
+<td class="px-5 py-3 font-mono-label text-primary-container">TRX-8921</td>
+<td class="px-5 py-3">North DC</td>
+<td class="px-5 py-3">East Coast Hub</td>
+<td class="px-5 py-3 font-mono-label text-right">145</td>
+<td class="px-5 py-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-secondary-container/30 text-on-secondary-container text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> In Transit
+                                            </span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-container-low/50 transition-colors">
+<td class="px-5 py-3 font-mono-label text-primary-container">TRX-8920</td>
+<td class="px-5 py-3">Supplier (LG)</td>
+<td class="px-5 py-3">North DC</td>
+<td class="px-5 py-3 font-mono-label text-right">800</td>
+<td class="px-5 py-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Received
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Side Widgets (1 column on lg) -->
+<div class="space-y-card-gap">
+<!-- Rack Visualization / Heatmap Placeholder -->
+<div class="bg-white rounded-xl border border-outline-variant/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col h-64">
+<div class="px-5 py-4 border-b border-outline-variant/30 bg-surface-container-lowest">
+<h3 class="font-headline-md text-[16px] font-semibold text-on-background">North DC: Zone Heatmap</h3>
+</div>
+<div class="flex-1 p-4 bg-surface-container-low relative">
+<!-- Using a generated abstract heatmap pattern for enterprise feel -->
+<div class="absolute inset-4 rounded-lg border border-outline-variant/30 overflow-hidden bg-white grid grid-cols-4 grid-rows-3 gap-1 p-1">
+<!-- Simulated racks -->
+<div class="bg-red-500/20 rounded-sm hover:bg-red-500/30 transition-colors cursor-crosshair relative group">
+<div class="absolute inset-0 border border-red-500/50 rounded-sm"></div>
+</div>
+<div class="bg-orange-500/20 rounded-sm hover:bg-orange-500/30 transition-colors cursor-crosshair relative group">
+<div class="absolute inset-0 border border-orange-500/50 rounded-sm"></div>
+</div>
+<div class="bg-green-500/10 rounded-sm hover:bg-green-500/20 transition-colors cursor-crosshair relative">
+</div>
+<div class="bg-green-500/10 rounded-sm hover:bg-green-500/20 transition-colors cursor-crosshair relative">
+</div>
+<div class="bg-orange-500/20 rounded-sm hover:bg-orange-500/30 transition-colors cursor-crosshair relative group">
+<div class="absolute inset-0 border border-orange-500/50 rounded-sm"></div>
+</div>
+<div class="bg-green-500/20 rounded-sm hover:bg-green-500/30 transition-colors cursor-crosshair relative">
+<div class="absolute inset-0 border border-green-500/30 rounded-sm"></div>
+</div>
+<div class="bg-green-500/10 rounded-sm hover:bg-green-500/20 transition-colors cursor-crosshair relative">
+</div>
+<div class="bg-green-500/10 rounded-sm hover:bg-green-500/20 transition-colors cursor-crosshair relative">
+</div>
+<div class="bg-green-500/10 rounded-sm hover:bg-green-500/20 transition-colors cursor-crosshair relative">
+</div>
+<div class="bg-green-500/10 rounded-sm hover:bg-green-500/20 transition-colors cursor-crosshair relative">
+</div>
+<div class="bg-slate-200 rounded-sm cursor-not-allowed"></div>
+<div class="bg-slate-200 rounded-sm cursor-not-allowed"></div>
+</div>
+<div class="absolute bottom-6 right-6 flex gap-2 text-[10px] font-mono-label bg-white/90 px-2 py-1 rounded shadow-sm border border-outline-variant/30 backdrop-blur-sm">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-400"></span>High</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-300"></span>Optimal</span>
+</div>
+</div>
+</div>
+<!-- Stock Distribution Chart Placeholder -->
+<div class="bg-white rounded-xl border border-outline-variant/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
+<div class="px-5 py-4 border-b border-outline-variant/30 bg-surface-container-lowest">
+<h3 class="font-headline-md text-[16px] font-semibold text-on-background">Stock Distribution</h3>
+</div>
+<div class="p-5">
+<div class="space-y-4">
+<!-- Bar 1 -->
+<div>
+<div class="flex justify-between text-[12px] mb-1">
+<span class="text-on-surface-variant font-medium">Electronics</span>
+<span class="font-mono-label">45%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container progress-bar-fill" style="width: 45%"></div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div>
+<div class="flex justify-between text-[12px] mb-1">
+<span class="text-on-surface-variant font-medium">Apparel</span>
+<span class="font-mono-label">25%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container progress-bar-fill" style="width: 25%"></div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div>
+<div class="flex justify-between text-[12px] mb-1">
+<span class="text-on-surface-variant font-medium">Home Goods</span>
+<span class="font-mono-label">20%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim progress-bar-fill" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-8"></div> <!-- Bottom padding -->
+</div>
+</main>
+</body></html>
